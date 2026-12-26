@@ -1,0 +1,20 @@
+{
+  "fonte": "https://www.ilgransasso.it/piste-e-impianti/",
+  "impianti": [
+    {
+      "sigla": "FU",
+      "nome": "Funivia del Gran Sasso d'Italia",
+      "tipo": "funivia"
+    },
+    {
+      "sigla": "FO",
+      "nome": "Seggiovia Esaposto Fontari",
+      "tipo": "seggiovia"
+    },
+    {
+      "sigla": "SC",
+      "nome": "Seggiovia Quadriposto Scindarella",
+      "tipo": "seggiovia"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+node_modules/
+data/raw/
+data/derived/
+web/dist/
+.env
+*.tmp
+*.log
+anteprima-*.png
+.DS_Store
+.wrangler/
+__pycache__/

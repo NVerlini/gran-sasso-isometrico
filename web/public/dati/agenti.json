@@ -1,0 +1,42 @@
+{
+  "progetto": "Gran Sasso Isometrico",
+  "autore": "Nicola Verlini",
+  "licenza": "MIT",
+  "territorio": {
+    "localita": "Gran Sasso d'Italia",
+    "comune": "L'Aquila",
+    "provincia": "L'Aquila",
+    "regione": "Abruzzo",
+    "parco": "Parco Nazionale del Gran Sasso e Monti della Laga"
+  },
+  "datiStatici": {
+    "area": "dati/area.json",
+    "luoghi": "dati/luoghi.json",
+    "webcam": "dati/webcam.json",
+    "sentieri": "dati/sentieri.json",
+    "piste": "dati/piste.json",
+    "impianti": "dati/impianti-linee.json"
+  },
+  "conteggi": {
+    "luoghi": 16,
+    "webcam": 5,
+    "sentieriCai": 12,
+    "piste": 9,
+    "impianti": 3
+  },
+  "mcp": {
+    "nome": "gran-sasso-isometrico-mcp",
+    "solaLettura": true,
+    "tools": [
+      "cerca_luoghi",
+      "dettaglio_luogo",
+      "meteo_gran_sasso",
+      "impianti_e_piste_live",
+      "webcam_gran_sasso",
+      "neve_satellitare_live",
+      "clima_storico",
+      "sentieri_cai",
+      "parco_gran_sasso"
+    ]
+  }
+}

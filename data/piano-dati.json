@@ -1,0 +1,1647 @@
+{
+ "progetto": "Gran Sasso Isometrico",
+ "fase": "Raccolta open data (solo locale)",
+ "raccoltoIl": "2026-12-26 mattina (Europe/Rome)",
+ "autore": {
+  "nome": "Nicola Verlini",
+  "email": "nicolaverlini@yahoo.it",
+  "github": "NVerlini"
+ },
+ "repoPrevisto": "NVerlini/gran-sasso-isometrico (NON creato: serve conferma esplicita)",
+ "perimetroUtente": [
+  "Fonte Cerreto",
+  "Funivia del Gran Sasso d'Italia (Fonte Cerreto - Campo Imperatore)",
+  "Campo Imperatore (stazione a monte, Albergo, Osservatorio Astronomico, Giardino Botanico Alpino, seggiovie Scindarella e Fontari, piste)",
+  "Corno Grande (Vetta Occidentale, Centrale, Orientale, Ghiacciaio del Calderone, Rifugi Duca degli Abruzzi, Garibaldi, Franchetti, Passo del Cannone / Sella di Monte Aquila)",
+  "Corno Piccolo (Spalle, Sella dei Due Corni)"
+ ],
+ "territorio": {
+  "comune": "L'Aquila (Assergi) per Fonte Cerreto e Campo Imperatore",
+  "provincia": "L'Aquila",
+  "regione": "Abruzzo",
+  "areaProtetta": "Parco Nazionale del Gran Sasso e Monti della Laga (OSM relation/3164710)"
+ },
+ "bboxConsigliato": {
+  "formato": "S,W,N,E",
+  "sistema": "WGS84",
+  "bbox": [
+   42.422,
+   13.52,
+   42.485,
+   13.59
+  ],
+  "estensioneKm": {
+   "nordSud": 7.0,
+   "estOvest": 5.75,
+   "areaKm2": 40.3
+  },
+  "quotaDemM": {
+   "min": 1030.2,
+   "minPunto": [
+    42.42181,
+    13.51986
+   ],
+   "max": 2878.2,
+   "maxPunto": [
+    42.46958,
+    13.56458
+   ],
+   "dislivelloM": 1848.0
+  },
+  "notaQuote": "Il Copernicus GLO-30 (30 m) smussa le cime strette: sulla Vetta Occidentale del Corno Grande campiona 2870,8 m contro i 2912 m del tag OSM; il massimo del bbox (2878,2 m) è poco a nord della vetta. Per le etichette usare le quote OSM/ufficiali, per il rilievo il DEM.",
+  "copertura": "Include Fonte Cerreto e il piazzale a sud-ovest, l'intera linea della funivia, Campo Imperatore con le seggiovie Fontari e Scindarella e Monte della Scindarella (2233 m), Rifugi Duca degli Abruzzi e Garibaldi, Monte Aquila, Corno Grande con il Calderone, Rifugio Franchetti, Sella dei Due Corni e Corno Piccolo, con margine.",
+  "satelliteEsri": {
+   "z17": {
+    "tessere": 832,
+    "x": [
+     70458,
+     70483
+    ],
+    "y": [
+     48417,
+     48448
+    ]
+   },
+   "z18": {
+    "tessere": 3276,
+    "x": [
+     140916,
+     140967
+    ],
+    "y": [
+     96835,
+     96897
+    ]
+   },
+   "verifica": "campioni z17/48430/70470 e z18/96860/140940 HTTP 200 image/jpeg"
+  },
+  "alternative": [
+   {
+    "bbox": [
+     42.42,
+     13.518,
+     42.487,
+     13.592
+    ],
+    "km": "7,45 x 6,08",
+    "demMinMax": [
+     992.0,
+     2878.2
+    ],
+    "z17": 952,
+    "z18": 3685
+   },
+   {
+    "bbox": [
+     42.423,
+     13.523,
+     42.483,
+     13.588
+    ],
+    "km": "6,67 x 5,34",
+    "demMinMax": [
+     1059.4,
+     2878.2
+    ],
+    "z17": 775,
+    "z18": 2880
+   }
+  ]
+ },
+ "dem": {
+  "file": "data/raw/dem/Copernicus_DSM_COG_10_N42_00_E013_00_DEM.tif",
+  "tile": "Copernicus_DSM_COG_10_N42_00_E013_00_DEM",
+  "copertura": "42-43 N, 13-14 E (copre tutto il perimetro)",
+  "origine": "già presente sul box (usato da Gran Sasso), collegato con hard link",
+  "url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N42_00_E013_00_DEM/Copernicus_DSM_COG_10_N42_00_E013_00_DEM.tif",
+  "licenza": "Copernicus DEM GLO-30 Public (ESA / AWS Open Data)"
+ },
+ "osm": {
+  "fonte": "Overpass API (overpass-api.de), timestamp base OSM 2026-12-26T08:20:51Z",
+  "licenza": "© OpenStreetMap contributors, ODbL",
+  "areaScaricamento": [
+   42.36,
+   13.44,
+   42.53,
+   13.66
+  ],
+  "file": {
+   "aerialway": "data/raw/osm/gran-sasso-aerialway.json",
+   "piste": "data/raw/osm/gran-sasso-piste.json",
+   "cimeSelleGhiacciai": "data/raw/osm/gran-sasso-cime-selle-ghiacciai.json",
+   "rifugiPoi": "data/raw/osm/gran-sasso-rifugi-poi.json",
+   "sentieri": "data/raw/osm/gran-sasso-sentieri.json"
+  },
+  "analisi": [
+   "data/raw/osm/punti-chiave.json",
+   "data/raw/osm/analisi-impianti-piste.json",
+   "data/raw/osm/analisi-sentieri.json"
+  ]
+ },
+ "puntiChiave": [
+  {
+   "nome": "Fonte Cerreto (stazione a valle funivia)",
+   "osm": "node/333457155",
+   "nomeOsm": "Fonte Cerreto",
+   "lat": 42.4264502,
+   "lon": 13.5284647,
+   "quotaOsmM": null,
+   "quotaDemM": 1132.3,
+   "tags": {
+    "aerialway": "station"
+   }
+  },
+  {
+   "nome": "Fonte Cerreto (località)",
+   "osm": "node/452630243",
+   "nomeOsm": "Fonte Cerreto",
+   "lat": 42.4260147,
+   "lon": 13.5291097,
+   "quotaOsmM": 1125,
+   "quotaDemM": 1121.8,
+   "tags": {
+    "place": "hamlet",
+    "wikidata": "Q18426732"
+   }
+  },
+  {
+   "nome": "Campo Imperatore (stazione a monte funivia)",
+   "osm": "node/333457168",
+   "nomeOsm": "Campo Imperatore",
+   "lat": 42.4428307,
+   "lon": 13.5577089,
+   "quotaOsmM": null,
+   "quotaDemM": 2130.3,
+   "tags": {
+    "aerialway": "station"
+   }
+  },
+  {
+   "nome": "Hotel Campo Imperatore",
+   "osm": "node/13823399715",
+   "nomeOsm": "Hotel Campo Imperatore",
+   "lat": 42.4423974,
+   "lon": 13.5590072,
+   "quotaOsmM": 2130,
+   "quotaDemM": 2129.5,
+   "tags": {
+    "tourism": "hotel",
+    "wikidata": "Q3786936"
+   }
+  },
+  {
+   "nome": "Rifugio Campo Imperatore",
+   "osm": "way/120331479",
+   "nomeOsm": "Rifugio Campo Imperatore",
+   "lat": 42.4404665,
+   "lon": 13.5713378,
+   "quotaOsmM": null,
+   "quotaDemM": 1949.2,
+   "tags": {
+    "tourism": "alpine_hut"
+   }
+  },
+  {
+   "nome": "Stazione osservativa di Campo Imperatore",
+   "osm": "way/73030413",
+   "nomeOsm": "Stazione osservativa di Campo Imperatore",
+   "lat": 42.4442196,
+   "lon": 13.5579253,
+   "quotaOsmM": null,
+   "quotaDemM": 2146.9,
+   "tags": {
+    "man_made": "observatory",
+    "wikidata": "Q56648694"
+   }
+  },
+  {
+   "nome": "Giardino botanico alpino di Campo Imperatore",
+   "osm": "way/126705554",
+   "nomeOsm": "Giardino botanico alpino di Campo Imperatore \"Vincenzo Rivera\"",
+   "lat": 42.4437758,
+   "lon": 13.5582906,
+   "quotaOsmM": null,
+   "quotaDemM": 2137.2,
+   "tags": {
+    "leisure": "garden",
+    "wikidata": "Q3763883"
+   }
+  },
+  {
+   "nome": "Chiesetta della Madonna della Neve",
+   "osm": "way/508917030",
+   "nomeOsm": "Chiesetta della Madonna della Neve",
+   "lat": 42.4427261,
+   "lon": 13.5590877,
+   "quotaOsmM": null,
+   "quotaDemM": 2129.3,
+   "tags": {
+    "amenity": "place_of_worship",
+    "wikidata": "Q45380673"
+   }
+  },
+  {
+   "nome": "Rifugio Duca degli Abruzzi",
+   "osm": "way/126705553",
+   "nomeOsm": "Rifugio Duca degli Abruzzi",
+   "lat": 42.448125,
+   "lon": 13.5520855,
+   "quotaOsmM": 2388,
+   "quotaDemM": 2383.7,
+   "tags": {
+    "operator": "CAI Roma",
+    "tourism": "alpine_hut",
+    "wikidata": "Q16596611"
+   }
+  },
+  {
+   "nome": "Rifugio Garibaldi",
+   "osm": "way/126705557",
+   "nomeOsm": "Rifugio Garibaldi",
+   "lat": 42.4607519,
+   "lon": 13.5503519,
+   "quotaOsmM": 2230,
+   "quotaDemM": 2192.2,
+   "tags": {
+    "operator": "CAI L’Aquila",
+    "tourism": "alpine_hut",
+    "wikidata": "Q28669518"
+   }
+  },
+  {
+   "nome": "Rifugio Carlo Franchetti",
+   "osm": "way/96207220",
+   "nomeOsm": "Rifugio Carlo Franchetti",
+   "lat": 42.4771239,
+   "lon": 13.5652101,
+   "quotaOsmM": 2433,
+   "quotaDemM": 2421.9,
+   "tags": {
+    "operator": "Luca Mazzoleni",
+    "tourism": "alpine_hut",
+    "wikidata": "Q3935487"
+   }
+  },
+  {
+   "nome": "Corno Grande - Vetta Occidentale",
+   "osm": "node/9922548051",
+   "nomeOsm": "Corno Grande - Vetta Occidentale",
+   "lat": 42.4693738,
+   "lon": 13.5650596,
+   "quotaOsmM": 2912,
+   "quotaDemM": 2870.8,
+   "tags": {
+    "natural": "peak",
+    "wikidata": "Q137737577"
+   }
+  },
+  {
+   "nome": "Corno Grande - Vetta Centrale",
+   "osm": "node/1402717707",
+   "nomeOsm": "Corno Grande - Vetta Centrale",
+   "lat": 42.4707883,
+   "lon": 13.5696333,
+   "quotaOsmM": 2893,
+   "quotaDemM": 2792.1,
+   "tags": {
+    "natural": "peak"
+   }
+  },
+  {
+   "nome": "Corno Grande - Vetta Orientale",
+   "osm": "node/1402717713",
+   "nomeOsm": "Corno Grande - Vetta Orientale",
+   "lat": 42.4717036,
+   "lon": 13.5706103,
+   "quotaOsmM": 2903,
+   "quotaDemM": 2685.5,
+   "tags": {
+    "natural": "peak",
+    "wikidata": "Q31639335"
+   }
+  },
+  {
+   "nome": "Corno Grande - Anticima Nord Vetta Orientale",
+   "osm": "node/9922156797",
+   "nomeOsm": "Corno Grande - Anticima Nord Vetta Orientale",
+   "lat": 42.474556,
+   "lon": 13.5696065,
+   "quotaOsmM": 2756,
+   "quotaDemM": 2593.9,
+   "tags": {
+    "natural": "peak"
+   }
+  },
+  {
+   "nome": "Torrione Cambi",
+   "osm": "node/1402717743",
+   "nomeOsm": "Torrione Cambi",
+   "lat": 42.4703351,
+   "lon": 13.5689709,
+   "quotaOsmM": 2875,
+   "quotaDemM": 2791.3,
+   "tags": {
+    "natural": "peak"
+   }
+  },
+  {
+   "nome": "Corno Piccolo",
+   "osm": "node/2418689130",
+   "nomeOsm": "Corno Piccolo",
+   "lat": 42.4791316,
+   "lon": 13.5599814,
+   "quotaOsmM": 2655,
+   "quotaDemM": 2583.1,
+   "tags": {
+    "natural": "peak",
+    "wikidata": "Q2997570"
+   }
+  },
+  {
+   "nome": "Sella dei Due Corni",
+   "osm": "node/441553493",
+   "nomeOsm": "Sella dei Due Corni",
+   "lat": 42.4742603,
+   "lon": 13.5619537,
+   "quotaOsmM": 2575,
+   "quotaDemM": 2560.1,
+   "tags": {
+    "natural": "saddle"
+   }
+  },
+  {
+   "nome": "Campanile Livia",
+   "osm": "node/14028811193",
+   "nomeOsm": "Campanile Livia",
+   "lat": 42.4754541,
+   "lon": 13.5597901,
+   "quotaOsmM": 2580,
+   "quotaDemM": 2492,
+   "tags": {
+    "natural": "peak"
+   }
+  },
+  {
+   "nome": "Punta dei Due",
+   "osm": "node/14028835805",
+   "nomeOsm": "Punta dei Due",
+   "lat": 42.4755739,
+   "lon": 13.5602044,
+   "quotaOsmM": 2608,
+   "quotaDemM": 2522.4,
+   "tags": {
+    "natural": "peak"
+   }
+  },
+  {
+   "nome": "Sella del Brecciaio",
+   "osm": "node/441553642",
+   "nomeOsm": "Sella del Brecciaio",
+   "lat": 42.4673794,
+   "lon": 13.5538346,
+   "quotaOsmM": 2506,
+   "quotaDemM": 2485.6,
+   "tags": {
+    "man_made": "cairn",
+    "natural": "saddle"
+   }
+  },
+  {
+   "nome": "Sella Corno Grande",
+   "osm": "node/523356362",
+   "nomeOsm": "Sella Corno Grande",
+   "lat": 42.4615643,
+   "lon": 13.5642289,
+   "quotaOsmM": 2421,
+   "quotaDemM": 2422.6,
+   "tags": {
+    "natural": "saddle"
+   }
+  },
+  {
+   "nome": "Passo del Cannone",
+   "osm": "node/1433065716",
+   "nomeOsm": "Passo del Cannone",
+   "lat": 42.4728787,
+   "lon": 13.5639983,
+   "quotaOsmM": 2679,
+   "quotaDemM": 2665.3,
+   "tags": {
+    "natural": "saddle"
+   }
+  },
+  {
+   "nome": "Forchetta del Calderone",
+   "osm": "node/13443085215",
+   "nomeOsm": "Forchetta del Calderone",
+   "lat": 42.470207,
+   "lon": 13.5680582,
+   "quotaOsmM": 2805,
+   "quotaDemM": 2776.7,
+   "tags": {
+    "natural": "saddle"
+   }
+  },
+  {
+   "nome": "Monte Aquila",
+   "osm": "node/2474940650",
+   "nomeOsm": "Monte Aquila",
+   "lat": 42.4563854,
+   "lon": 13.5685503,
+   "quotaOsmM": 2494,
+   "quotaDemM": 2488.5,
+   "tags": {
+    "natural": "peak",
+    "wikidata": "Q427856"
+   }
+  },
+  {
+   "nome": "Sella di Monte Aquila",
+   "osm": "node/2690906849",
+   "nomeOsm": "Sella di Monte Aquila",
+   "lat": 42.4547788,
+   "lon": 13.5590372,
+   "quotaOsmM": 2335,
+   "quotaDemM": 2324.5,
+   "tags": {
+    "natural": "saddle"
+   }
+  },
+  {
+   "nome": "Monte Portella",
+   "osm": "node/1430324569",
+   "nomeOsm": "Monte Portella",
+   "lat": 42.4475451,
+   "lon": 13.5460252,
+   "quotaOsmM": 2385,
+   "quotaDemM": 2377.1,
+   "tags": {
+    "natural": "peak",
+    "wikidata": "Q1829349"
+   }
+  },
+  {
+   "nome": "La Portella",
+   "osm": "node/401520289",
+   "nomeOsm": "La Portella",
+   "lat": 42.4485821,
+   "lon": 13.5399159,
+   "quotaOsmM": 2231,
+   "quotaDemM": 2248.7,
+   "tags": {
+    "natural": "saddle"
+   }
+  },
+  {
+   "nome": "Monte della Scindarella",
+   "osm": "node/2546648259",
+   "nomeOsm": "Monte della Scindarella",
+   "lat": 42.428928,
+   "lon": 13.5835929,
+   "quotaOsmM": 2233,
+   "quotaDemM": 2223.2,
+   "tags": {
+    "natural": "peak",
+    "wikidata": "Q2218606"
+   }
+  },
+  {
+   "nome": "Picco Confalonieri",
+   "osm": "node/8974378931",
+   "nomeOsm": "Picco Confalonieri",
+   "lat": 42.4501681,
+   "lon": 13.5545133,
+   "quotaOsmM": 2422,
+   "quotaDemM": 2408.2,
+   "tags": {
+    "natural": "peak"
+   }
+  },
+  {
+   "nome": "Ghiacciaio del Calderone",
+   "osm": "relation/7407612",
+   "nomeOsm": "Ghiacciaio del Calderone",
+   "lat": 42.4709474,
+   "lon": 13.5670793,
+   "quotaOsmM": null,
+   "quotaDemM": 2712.5,
+   "tags": {
+    "natural": "glacier",
+    "wikidata": "Q1026461"
+   }
+  },
+  {
+   "nome": "Piazzale Marco Simoncelli (Fonte Cerreto)",
+   "osm": "way/699707166",
+   "nomeOsm": "Piazzale Marco Simoncelli",
+   "lat": 42.4245065,
+   "lon": 13.5257765,
+   "quotaOsmM": null,
+   "quotaDemM": 1094.4,
+   "tags": {
+    "amenity": "parking"
+   }
+  },
+  {
+   "nome": "Piazzale Campo Imperatore",
+   "osm": "relation/8954084",
+   "nomeOsm": "Piazzale Campo Imperatore",
+   "lat": 42.4426871,
+   "lon": 13.5587543,
+   "quotaOsmM": null,
+   "quotaDemM": 2129.7,
+   "tags": {
+    "amenity": "parking"
+   }
+  }
+ ],
+ "impianti": {
+  "nelPerimetro": [
+   {
+    "osm": "way/30259797",
+    "nome": "Funivia del Gran Sasso d'Italia",
+    "tipo": "cable_car",
+    "statoOsm": null,
+    "postiPerVeicolo": "100",
+    "portataOsm": "760",
+    "inizio": {
+     "lat": 42.4264502,
+     "lon": 13.5284647,
+     "quotaDemM": 1132.3
+    },
+    "fine": {
+     "lat": 42.4428307,
+     "lon": 13.5577089,
+     "quotaDemM": 2130.3
+    },
+    "lunghezzaPlanimetricaM": 3013,
+    "piloniOsm": 3,
+    "ultimoAggiornamentoOsm": "2026-05-13T06:36:42Z"
+   },
+   {
+    "osm": "way/73030417",
+    "nome": "Fontari",
+    "tipo": "chair_lift",
+    "statoOsm": null,
+    "postiPerVeicolo": "6",
+    "portataOsm": "2200",
+    "inizio": {
+     "lat": 42.4403852,
+     "lon": 13.570736,
+     "quotaDemM": 1948.9
+    },
+    "fine": {
+     "lat": 42.4425218,
+     "lon": 13.5598836,
+     "quotaDemM": 2126.7
+    },
+    "lunghezzaPlanimetricaM": 922,
+    "piloniOsm": 9,
+    "ultimoAggiornamentoOsm": "2025-01-31T18:16:29Z"
+   },
+   {
+    "osm": "way/120331480",
+    "nome": "Scindarella",
+    "tipo": "chair_lift",
+    "statoOsm": null,
+    "postiPerVeicolo": "4",
+    "portataOsm": "2400",
+    "inizio": {
+     "lat": 42.4404745,
+     "lon": 13.5760008,
+     "quotaDemM": 1892.3
+    },
+    "fine": {
+     "lat": 42.4321446,
+     "lon": 13.573854,
+     "quotaDemM": 2191.3
+    },
+    "lunghezzaPlanimetricaM": 943,
+    "piloniOsm": 10,
+    "ultimoAggiornamentoOsm": "2025-01-31T18:16:29Z"
+   }
+  ],
+  "ufficialeCTGS": [
+   {
+    "nome": "Funivia del Gran Sasso D’Italia",
+    "descrizione": "Funivia bifune RB02 Orario dal giorno 23 dicembre 2026 al 6 gennaio 2027 compreso: prima corsa ore 8.00, corse successive ogni 30 minuti ad eccezione della corsa delle ore 13,30; ultima corsa sia in salita che in discesa ore 17.00",
+    "portata": "760 p/h",
+    "lunghezza": "3.173 mt",
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Seggiovia Esaposto Fontari",
+    "descrizione": "Seggiovia esaposto con ammorsamento automatico",
+    "portata": "2.200 p/h",
+    "lunghezza": "–",
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Seggiovia Quadriposto Scindarella",
+    "descrizione": "Seggiovia quadriposto con ammorsamento automatico",
+    "portata": "2.400 p/h",
+    "lunghezza": "–",
+    "stato": "chiusa"
+   }
+  ],
+  "verificaAttivi": "Il sito ufficiale CTGS elenca 3 impianti di risalita: Funivia del Gran Sasso d'Italia (bifune, 760 p/h, 3.173 m), Seggiovia Esaposto Fontari (2.200 p/h), Seggiovia Quadriposto Scindarella (2.400 p/h). Coincidono con OSM way/30259797 (cable_car), way/73030417 (chair_lift, occupancy 6) e way/120331480 (chair_lift, occupancy 4). Nessun tag disused/abandoned su questi tre.",
+  "notaInternaFuoriPerimetro": "Nell'area ampia di scaricamento OSM compaiono anche impianti di Prati di Tivo (nord) e impianti dismessi/abbandonati presso Montecristo (sud, lat ~42.41): fuori dal perimetro e da non citare nei testi pubblici.",
+  "fuoriPerimetroTrovati": [
+   {
+    "osm": "way/73200662",
+    "nome": "La Madonnina",
+    "tipo": "mixed_lift"
+   },
+   {
+    "osm": "way/98751309",
+    "nome": "Seggiovia Abetone",
+    "tipo": "chair_lift"
+   },
+   {
+    "osm": "way/98751313",
+    "nome": "Seggiovia Ginestra",
+    "tipo": "chair_lift"
+   },
+   {
+    "osm": "way/181580298",
+    "nome": "Pilone di Mezzo",
+    "tipo": "chair_lift"
+   },
+   {
+    "osm": "way/181580300",
+    "nome": "Jolly 1",
+    "tipo": "platter"
+   },
+   {
+    "osm": "way/181580302",
+    "nome": "Fonte Cristiana",
+    "tipo": "chair_lift"
+   },
+   {
+    "osm": "way/297190728",
+    "nome": "Jolly 2",
+    "tipo": "platter"
+   },
+   {
+    "osm": "way/304095164",
+    "nome": null,
+    "tipo": "(dismesso) chair_lift"
+   },
+   {
+    "osm": "way/304095167",
+    "nome": null,
+    "tipo": "(dismesso) chair_lift"
+   },
+   {
+    "osm": "way/304095170",
+    "nome": null,
+    "tipo": "(dismesso) drag_lift"
+   },
+   {
+    "osm": "way/324615111",
+    "nome": null,
+    "tipo": "magic_carpet"
+   },
+   {
+    "osm": "way/324615529",
+    "nome": null,
+    "tipo": "magic_carpet"
+   },
+   {
+    "osm": "way/1218249910",
+    "nome": null,
+    "tipo": "(dismesso) drag_lift"
+   },
+   {
+    "osm": "way/1564457387",
+    "nome": null,
+    "tipo": "drag_lift"
+   }
+  ]
+ },
+ "piste": {
+  "osmNelPerimetro": [
+   {
+    "osm": "way/680935744",
+    "nome": null,
+    "tipo": "downhill",
+    "difficoltaOsm": "intermediate",
+    "inizio": {
+     "lat": 42.4321446,
+     "lon": 13.573854,
+     "quotaDemM": 2191.3
+    },
+    "fine": {
+     "lat": 42.4403852,
+     "lon": 13.570736,
+     "quotaDemM": 1948.9
+    },
+    "lunghezzaPlanimetricaM": 1044
+   },
+   {
+    "osm": "way/680935746",
+    "nome": null,
+    "tipo": "downhill",
+    "difficoltaOsm": "intermediate",
+    "inizio": {
+     "lat": 42.4377869,
+     "lon": 13.5735755,
+     "quotaDemM": 1990.2
+    },
+    "fine": {
+     "lat": 42.4404745,
+     "lon": 13.5760008,
+     "quotaDemM": 1892.3
+    },
+    "lunghezzaPlanimetricaM": 451
+   },
+   {
+    "osm": "way/680935747",
+    "nome": null,
+    "tipo": "downhill",
+    "difficoltaOsm": "easy",
+    "inizio": {
+     "lat": 42.4321446,
+     "lon": 13.573854,
+     "quotaDemM": 2191.3
+    },
+    "fine": {
+     "lat": 42.4403852,
+     "lon": 13.570736,
+     "quotaDemM": 1948.9
+    },
+    "lunghezzaPlanimetricaM": 1675
+   },
+   {
+    "osm": "way/680935750",
+    "nome": null,
+    "tipo": "downhill",
+    "difficoltaOsm": "intermediate",
+    "inizio": {
+     "lat": 42.4321446,
+     "lon": 13.573854,
+     "quotaDemM": 2191.3
+    },
+    "fine": {
+     "lat": 42.4403852,
+     "lon": 13.570736,
+     "quotaDemM": 1948.9
+    },
+    "lunghezzaPlanimetricaM": 1114
+   },
+   {
+    "osm": "way/680935752",
+    "nome": null,
+    "tipo": "downhill",
+    "difficoltaOsm": "easy",
+    "inizio": {
+     "lat": 42.4425218,
+     "lon": 13.5598836,
+     "quotaDemM": 2126.7
+    },
+    "fine": {
+     "lat": 42.4403852,
+     "lon": 13.570736,
+     "quotaDemM": 1948.9
+    },
+    "lunghezzaPlanimetricaM": 1286
+   },
+   {
+    "osm": "way/768635210",
+    "nome": null,
+    "tipo": "downhill",
+    "difficoltaOsm": "easy",
+    "inizio": {
+     "lat": 42.4397921,
+     "lon": 13.5699946,
+     "quotaDemM": 1956.9
+    },
+    "fine": {
+     "lat": 42.4400157,
+     "lon": 13.5749484,
+     "quotaDemM": 1907
+    },
+    "lunghezzaPlanimetricaM": 424
+   },
+   {
+    "osm": "way/768635211",
+    "nome": null,
+    "tipo": "downhill",
+    "difficoltaOsm": "intermediate",
+    "inizio": {
+     "lat": 42.4324433,
+     "lon": 13.5737091,
+     "quotaDemM": 2184.7
+    },
+    "fine": {
+     "lat": 42.436783,
+     "lon": 13.5741718,
+     "quotaDemM": 2025.9
+    },
+    "lunghezzaPlanimetricaM": 496
+   },
+   {
+    "osm": "way/768635212",
+    "nome": null,
+    "tipo": "downhill",
+    "difficoltaOsm": "intermediate",
+    "inizio": {
+     "lat": 42.4425218,
+     "lon": 13.5598836,
+     "quotaDemM": 2126.7
+    },
+    "fine": {
+     "lat": 42.439946,
+     "lon": 13.5659023,
+     "quotaDemM": 1981.5
+    },
+    "lunghezzaPlanimetricaM": 642
+   },
+   {
+    "osm": "way/768635213",
+    "nome": null,
+    "tipo": "downhill",
+    "difficoltaOsm": "intermediate",
+    "inizio": {
+     "lat": 42.440591,
+     "lon": 13.563584,
+     "quotaDemM": 2048.7
+    },
+    "fine": {
+     "lat": 42.4410361,
+     "lon": 13.5704662,
+     "quotaDemM": 1954.5
+    },
+    "lunghezzaPlanimetricaM": 607
+   }
+  ],
+  "osmNota": "OSM ha 9 tracciati piste:type=downhill a Campo Imperatore, tutti senza nome, più l'area landuse=winter_sports 'Campo Imperatore' (way/1442304111).",
+  "ufficialeCTGS": [
+   {
+    "nome": "Genziana",
+    "quotaPartenzaM": 2130,
+    "quotaArrivoM": 1935,
+    "dislivelloM": 195,
+    "lunghezzaM": 1500,
+    "difficolta": "rossa",
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Genziana variante",
+    "quotaPartenzaM": 2130,
+    "quotaArrivoM": 1935,
+    "dislivelloM": 195,
+    "lunghezzaM": 650,
+    "difficolta": "rossa",
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Osservatorio",
+    "quotaPartenzaM": 2135,
+    "quotaArrivoM": 1935,
+    "dislivelloM": 200,
+    "lunghezzaM": 750,
+    "difficolta": "rossa",
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Del Parco",
+    "quotaPartenzaM": 2199,
+    "quotaArrivoM": 1949,
+    "dislivelloM": 250,
+    "lunghezzaM": 900,
+    "difficolta": "blu",
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Narciso",
+    "quotaPartenzaM": 2199,
+    "quotaArrivoM": 1949,
+    "dislivelloM": 250,
+    "lunghezzaM": 720,
+    "difficolta": "rossa",
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Mirtillo",
+    "quotaPartenzaM": 2100,
+    "quotaArrivoM": 1949,
+    "dislivelloM": 151,
+    "lunghezzaM": 720,
+    "difficolta": "rossa",
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Aquila Bianca",
+    "quotaPartenzaM": 2199,
+    "quotaArrivoM": 1880,
+    "dislivelloM": 319,
+    "lunghezzaM": 1150,
+    "difficolta": "rossa",
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Variante Aquila Bianca",
+    "quotaPartenzaM": 2060,
+    "quotaArrivoM": 1945,
+    "dislivelloM": 120,
+    "lunghezzaM": 620,
+    "difficolta": "nera",
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Snow Park",
+    "quotaPartenzaM": 2130,
+    "quotaArrivoM": null,
+    "dislivelloM": null,
+    "lunghezzaM": null,
+    "difficolta": null,
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Campo Scuola",
+    "quotaPartenzaM": null,
+    "quotaArrivoM": null,
+    "dislivelloM": null,
+    "lunghezzaM": null,
+    "difficolta": "verde",
+    "stato": "chiusa"
+   },
+   {
+    "nome": "Compressione",
+    "quotaPartenzaM": 2100,
+    "quotaArrivoM": 1949,
+    "dislivelloM": 151,
+    "lunghezzaM": 500,
+    "difficolta": "rossa",
+    "stato": "chiusa"
+   }
+  ],
+  "ufficialeNota": "La tabella ufficiale riporta 11 righe: le piste con nome, Snow Park e Campo Scuola. La home parla di '9 piste' e '13 km di piste'. I nomi ufficiali non sono associabili ai tracciati OSM senza la mappa piste: da fare nel passo successivo confrontando la skimap ufficiale."
+ },
+ "sentieri": {
+  "relazioniNelBbox": [
+   {
+    "relazione": "relation/17674500",
+    "ref": "100D",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EE",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 7.01,
+    "quotaDemMinM": 1489,
+    "quotaDemMaxM": 2399
+   },
+   {
+    "relazione": "relation/17674498",
+    "ref": "100E",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "E",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 1.41,
+    "quotaDemMinM": 2130,
+    "quotaDemMaxM": 2170
+   },
+   {
+    "relazione": "relation/7383528",
+    "ref": "101",
+    "nome": "Campo Imperatore - Sella dei Grilli",
+    "rete": "lwn",
+    "difficoltaCai": "E",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 6.56,
+    "quotaDemMinM": 1908,
+    "quotaDemMaxM": 2340
+   },
+   {
+    "relazione": "relation/16740740",
+    "ref": "101",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EE",
+    "da": null,
+    "a": null,
+    "operatore": null,
+    "lunghezzaNelBboxKm": 0.91,
+    "quotaDemMinM": 2051,
+    "quotaDemMaxM": 2236
+   },
+   {
+    "relazione": "relation/17674499",
+    "ref": "101",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": null,
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 1.2,
+    "quotaDemMinM": 2205,
+    "quotaDemMaxM": 2340
+   },
+   {
+    "relazione": "relation/7383537",
+    "ref": "102",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "E",
+    "da": null,
+    "a": null,
+    "operatore": null,
+    "lunghezzaNelBboxKm": 11.59,
+    "quotaDemMinM": 1123,
+    "quotaDemMaxM": 2258
+   },
+   {
+    "relazione": "relation/7383563",
+    "ref": "103",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EE",
+    "da": "Forca di Valle",
+    "a": "Campo Imperatore",
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 5.54,
+    "quotaDemMinM": 2082,
+    "quotaDemMaxM": 2714
+   },
+   {
+    "relazione": "relation/7383510",
+    "ref": "104",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EEA",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 2.32,
+    "quotaDemMinM": 2325,
+    "quotaDemMaxM": 2689
+   },
+   {
+    "relazione": "relation/7385376",
+    "ref": "107",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EEA",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 0.55,
+    "quotaDemMinM": 2485,
+    "quotaDemMaxM": 2588
+   },
+   {
+    "relazione": "relation/7385362",
+    "ref": "110",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EE",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 0.77,
+    "quotaDemMinM": 2420,
+    "quotaDemMaxM": 2588
+   },
+   {
+    "relazione": "relation/16750098",
+    "ref": "150",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EEA",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 1.26,
+    "quotaDemMinM": 2418,
+    "quotaDemMaxM": 2506
+   },
+   {
+    "relazione": "relation/7385357",
+    "ref": "152",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EEA",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 1.28,
+    "quotaDemMinM": 2395,
+    "quotaDemMaxM": 2687
+   },
+   {
+    "relazione": "relation/7383837",
+    "ref": "153",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EEA",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 0.55,
+    "quotaDemMinM": 2643,
+    "quotaDemMaxM": 2697
+   },
+   {
+    "relazione": "relation/7383842",
+    "ref": "154",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EEA",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 0.43,
+    "quotaDemMinM": 2621,
+    "quotaDemMaxM": 2872
+   },
+   {
+    "relazione": "relation/16750097",
+    "ref": "154A",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EEA",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 0.81,
+    "quotaDemMinM": 2587,
+    "quotaDemMaxM": 2869
+   },
+   {
+    "relazione": "relation/7383854",
+    "ref": "161",
+    "nome": "Rifugio Duca degli Abruzzi-Sella di Monte Aquila",
+    "rete": "lwn",
+    "difficoltaCai": "E",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 0.99,
+    "quotaDemMinM": 2337,
+    "quotaDemMaxM": 2407
+   },
+   {
+    "relazione": "relation/16759179",
+    "ref": "170",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "E",
+    "da": null,
+    "a": null,
+    "operatore": null,
+    "lunghezzaNelBboxKm": 5.04,
+    "quotaDemMinM": 1134,
+    "quotaDemMaxM": 2127
+   },
+   {
+    "relazione": "relation/7385233",
+    "ref": "200",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": null,
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 3.28,
+    "quotaDemMinM": 1932,
+    "quotaDemMaxM": 2128
+   },
+   {
+    "relazione": "relation/7385239",
+    "ref": "214",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EE",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 2.66,
+    "quotaDemMinM": 2067,
+    "quotaDemMaxM": 2488
+   },
+   {
+    "relazione": "relation/16740723",
+    "ref": "214A",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "EEA",
+    "da": null,
+    "a": null,
+    "operatore": null,
+    "lunghezzaNelBboxKm": 2.92,
+    "quotaDemMinM": 1741,
+    "quotaDemMaxM": 2488
+   },
+   {
+    "relazione": "relation/7385234",
+    "ref": "215",
+    "nome": null,
+    "rete": "lwn",
+    "difficoltaCai": "E",
+    "da": null,
+    "a": null,
+    "operatore": "Club Alpino Italiano",
+    "lunghezzaNelBboxKm": 2.94,
+    "quotaDemMinM": 1847,
+    "quotaDemMaxM": 2126
+   },
+   {
+    "relazione": "relation/7416974",
+    "ref": "SI",
+    "nome": null,
+    "rete": "nwn",
+    "difficoltaCai": "EE",
+    "da": "Santo Stefano di Sessanio",
+    "a": "Rifugio Duca Degli Abruzzi",
+    "operatore": null,
+    "lunghezzaNelBboxKm": 4.92,
+    "quotaDemMinM": 1908,
+    "quotaDemMaxM": 2383
+   },
+   {
+    "relazione": "relation/7424361",
+    "ref": "SI",
+    "nome": null,
+    "rete": "nwn",
+    "difficoltaCai": "EE",
+    "da": "Rifugio Duca Degli Abruzzi",
+    "a": "Pietracamela",
+    "operatore": "CAI Sez. di Teramo",
+    "lunghezzaNelBboxKm": 7.41,
+    "quotaDemMinM": 1489,
+    "quotaDemMaxM": 2407
+   }
+  ],
+  "vieConNome": [
+   {
+    "nome": "Ferrata Bafile",
+    "ways": [
+     "way/42111033"
+    ],
+    "sacScale": [
+     "demanding_alpine_hiking"
+    ],
+    "lunghezzaOsmM": 812,
+    "quotaDemMinM": 2564,
+    "quotaDemMaxM": 2689
+   },
+   {
+    "nome": "Via Cresta Occidentale",
+    "ways": [
+     "way/42111035",
+     "way/509814451"
+    ],
+    "sacScale": [
+     "alpine_hiking"
+    ],
+    "lunghezzaOsmM": 812,
+    "quotaDemMinM": 2587,
+    "quotaDemMaxM": 2869
+   },
+   {
+    "nome": "Ferrata dei Ginepri (ex Brizio)",
+    "ways": [
+     "way/73036912"
+    ],
+    "sacScale": [
+     "difficult_alpine_hiking"
+    ],
+    "lunghezzaOsmM": 1260,
+    "quotaDemMinM": 2418,
+    "quotaDemMaxM": 2506
+   },
+   {
+    "nome": "Ferrata del Calderone",
+    "ways": [
+     "way/126562250"
+    ],
+    "sacScale": [
+     "demanding_alpine_hiking"
+    ],
+    "lunghezzaOsmM": 104,
+    "quotaDemMinM": 2643,
+    "quotaDemMaxM": 2697
+   },
+   {
+    "nome": "Ferrata Ricci",
+    "ways": [
+     "way/126562251",
+     "way/1536568837"
+    ],
+    "sacScale": [
+     "difficult_alpine_hiking"
+    ],
+    "lunghezzaOsmM": 990,
+    "quotaDemMinM": 2395,
+    "quotaDemMaxM": 2687
+   },
+   {
+    "nome": "Sentiero Attrezzato Ventricini",
+    "ways": [
+     "way/313885004"
+    ],
+    "sacScale": [
+     "demanding_mountain_hiking"
+    ],
+    "lunghezzaOsmM": 1014,
+    "quotaDemMinM": 2176,
+    "quotaDemMaxM": 2420
+   },
+   {
+    "nome": "Da C. Imperatore al M. Aquila",
+    "ways": [
+     "way/317649304",
+     "way/1238862945",
+     "way/1252961686"
+    ],
+    "sacScale": [],
+    "lunghezzaOsmM": 943,
+    "quotaDemMinM": 1965,
+    "quotaDemMaxM": 2126
+   },
+   {
+    "nome": "Da Campo Imperatore al Monte Aquila",
+    "ways": [
+     "way/317649308",
+     "way/723695220",
+     "way/1227111264"
+    ],
+    "sacScale": [
+     "hiking"
+    ],
+    "lunghezzaOsmM": 2839,
+    "quotaDemMinM": 1815,
+    "quotaDemMaxM": 1961
+   },
+   {
+    "nome": "Ferrata Danesi",
+    "ways": [
+     "way/360915351"
+    ],
+    "sacScale": [
+     "demanding_alpine_hiking"
+    ],
+    "lunghezzaOsmM": 547,
+    "quotaDemMinM": 2485,
+    "quotaDemMaxM": 2588
+   },
+   {
+    "nome": "Via Normale Corno Piccolo",
+    "ways": [
+     "way/360915353"
+    ],
+    "sacScale": [
+     "alpine_hiking"
+    ],
+    "lunghezzaOsmM": 751,
+    "quotaDemMinM": 2420,
+    "quotaDemMaxM": 2588
+   },
+   {
+    "nome": "Direttissima Corno Grande",
+    "ways": [
+     "way/444538378"
+    ],
+    "sacScale": [
+     "demanding_alpine_hiking"
+    ],
+    "lunghezzaOsmM": 429,
+    "quotaDemMinM": 2621,
+    "quotaDemMaxM": 2872
+   },
+   {
+    "nome": "Via Normale",
+    "ways": [
+     "way/701340405"
+    ],
+    "sacScale": [
+     "demanding_mountain_hiking"
+    ],
+    "lunghezzaOsmM": 20,
+    "quotaDemMinM": 2583,
+    "quotaDemMaxM": 2587
+   },
+   {
+    "nome": "Sentiero Geologico Alto",
+    "ways": [
+     "way/1226574816",
+     "way/1226574817",
+     "way/1540760002",
+     "way/1540761304"
+    ],
+    "sacScale": [
+     "demanding_mountain_hiking",
+     "alpine_hiking"
+    ],
+    "lunghezzaOsmM": 2229,
+    "quotaDemMinM": 1759,
+    "quotaDemMaxM": 2488
+   }
+  ],
+  "corrispondenze": {
+   "Direttissima Corno Grande": "CAI 154 (relation/7383842)",
+   "Via Cresta Occidentale": "CAI 154A (relation/16750097)",
+   "Via Normale Corno Piccolo": "CAI 110 (relation/7385362)",
+   "Ferrata Bafile": "CAI 104",
+   "Ferrata Ricci": "CAI 152",
+   "Ferrata del Calderone": "CAI 153",
+   "Ferrata Danesi": "CAI 107",
+   "Ferrata dei Ginepri (ex Brizio)": "CAI 150",
+   "Da Campo Imperatore al Monte Aquila": "CAI 215"
+  },
+  "nota": "Il CAI 100A in OSM (relation/17670882) è 'Prato Selva - Nerito', fuori da questo perimetro. Nel perimetro ci sono invece 100D (EE) e 100E (E). La 'Via Normale' al Corno Grande non ha un nome proprio in OSM; non è stata attribuita."
+ },
+ "fontiLive": {
+  "statoImpiantiPiste": {
+   "gestore": "Centro Turistico del Gran Sasso S.p.A.",
+   "pagine": {
+    "home": "https://www.ilgransasso.it/",
+    "pisteImpianti": "https://www.ilgransasso.it/piste-e-impianti/",
+    "webcam": "https://www.ilgransasso.it/webcam/"
+   },
+   "http": 200,
+   "statoOggi": "26 dicembre 2026: Funivia del Gran Sasso 'chiusa per vento forte'; Seggiovia Fontari chiusa; Seggiovia Scindarella chiusa; tutte le piste della tabella 'chiusa'.",
+   "orarioFunivia": "Dal 23 dicembre 2026 al 6 gennaio 2027: prima corsa 8.00, poi ogni 30 minuti (tranne le 13.30), ultima corsa 17.00 in salita e discesa.",
+   "leggibilita": "Stato presente direttamente nell'HTML (span.chiusa / aperta), leggibile senza JavaScript."
+  },
+  "webcam": [
+   {
+    "nome": "Rifugio Duca Degli Abruzzi",
+    "url": "http://109.239.247.74:83/snap.jpeg",
+    "http": 200,
+    "tipo": "image/jpeg",
+    "risoluzione": "1920x1080",
+    "lastModified": "2026-12-26 09:23 CET",
+    "pagina": "https://www.ilgransasso.it/webcam/"
+   },
+   {
+    "nome": "Funivia",
+    "url": "http://109.239.247.74:84/snap.jpeg",
+    "http": 200,
+    "tipo": "image/jpeg",
+    "risoluzione": "1280x720",
+    "lastModified": "2026-12-26 09:23 CET",
+    "pagina": "https://www.ilgransasso.it/webcam/"
+   },
+   {
+    "nome": "Scindarella",
+    "url": "http://109.239.247.74:85/snap.jpeg",
+    "http": 200,
+    "tipo": "image/jpeg",
+    "risoluzione": "1280x720",
+    "lastModified": "2026-12-26 09:23 CET",
+    "pagina": "https://www.ilgransasso.it/webcam/"
+   },
+   {
+    "nome": "Panoramica",
+    "url": "http://109.239.247.74:86/snap.jpeg",
+    "http": 200,
+    "tipo": "image/jpeg",
+    "risoluzione": "1920x1080",
+    "lastModified": "2026-12-26 09:23 CET",
+    "pagina": "https://www.ilgransasso.it/webcam/"
+   },
+   {
+    "nome": "Motrice Scindarella",
+    "url": "http://109.239.247.74:88/snap.jpeg",
+    "http": 200,
+    "tipo": "image/jpeg",
+    "risoluzione": "1920x1080",
+    "lastModified": "2026-12-26 09:23 CET",
+    "pagina": "https://www.ilgransasso.it/webcam/"
+   }
+  ],
+  "webcamNote": [
+   "Le 5 webcam ufficiali CTGS sono servite solo in HTTP su IP (HTTPS va in timeout): su un sito HTTPS serve un proxy (es. Worker) per evitare contenuti misti.",
+   "Nessuna webcam ufficiale dedicata a Fonte Cerreto trovata sulla pagina CTGS.",
+   "Osservatorio Astronomico (INAF, oa-abruzzo.inaf.it / oa-roma.inaf.it): nessuna webcam pubblica trovata nelle pagine della stazione di Campo Imperatore.",
+   "Rifugio Franchetti: il sito ufficiale rimanda a https://www.caputfrigoris.it/webcam.php?id=TE013 (immagine incorporata in base64); la pagina dichiara che l'uso delle immagini da parte di terzi è vietato senza autorizzazione, quindi non va incorporata senza permesso. Il link pdtx.it porta alle webcam di Prati di Tivo, fuori perimetro e con ultimo aggiornamento 26/11/2025."
+  ],
+  "meteoOpenMeteo": {
+   "url": "https://api.open-meteo.com/v1/forecast",
+   "http": 200,
+   "punti": {
+    "fonte-cerreto": {
+     "quotaModelloM": 1120.0,
+     "ora": "2026-12-26T09:15",
+     "temperaturaC": 1.9,
+     "percepitaC": -1.3,
+     "umiditaPct": 73,
+     "ventoKmh": 4.6,
+     "rafficheKmh": 13.3,
+     "direzioneVentoGradi": 45,
+     "nuvolositaPct": 0,
+     "codiceMeteo": 0,
+     "altezzaNeveModelloCm": 0.0,
+     "quotaZeroTermicoM": 1540.0,
+     "oggi": {
+      "maxC": 5.8,
+      "minC": 0.1,
+      "neveCm": 0.0,
+      "rafficaMaxKmh": 29.5,
+      "alba": "2026-12-26T07:34",
+      "tramonto": "2026-12-26T16:39"
+     },
+     "cellaModelloLat": 42.393055,
+     "cellaModelloLon": 13.50478,
+     "richiestaLat": 42.4264502,
+     "richiestaLon": 13.5284647,
+     "richiestaQuotaM": 1120
+    },
+    "campo-imperatore": {
+     "quotaModelloM": 2130.0,
+     "ora": "2026-12-26T09:15",
+     "temperaturaC": -4.3,
+     "percepitaC": -10.3,
+     "umiditaPct": 73,
+     "ventoKmh": 20.0,
+     "rafficheKmh": 91.8,
+     "direzioneVentoGradi": 30,
+     "nuvolositaPct": 0,
+     "codiceMeteo": 0,
+     "altezzaNeveModelloCm": 2.0,
+     "quotaZeroTermicoM": 1570.0,
+     "oggi": {
+      "maxC": -1.1,
+      "minC": -5.3,
+      "neveCm": 0.0,
+      "rafficaMaxKmh": 130.3,
+      "alba": "2026-12-26T07:34",
+      "tramonto": "2026-12-26T16:38"
+     },
+     "cellaModelloLat": 42.44982,
+     "cellaModelloLon": 13.515771,
+     "richiestaLat": 42.4428307,
+     "richiestaLon": 13.5577089,
+     "richiestaQuotaM": 2130
+    },
+    "corno-grande": {
+     "quotaModelloM": 2912.0,
+     "ora": "2026-12-26T09:15",
+     "temperaturaC": -10.5,
+     "percepitaC": -16.2,
+     "umiditaPct": 89,
+     "ventoKmh": 16.2,
+     "rafficheKmh": 97.9,
+     "direzioneVentoGradi": 32,
+     "nuvolositaPct": 20,
+     "codiceMeteo": 0,
+     "altezzaNeveModelloCm": 3.0,
+     "quotaZeroTermicoM": 1470.0,
+     "oggi": {
+      "maxC": -7.0,
+      "minC": -11.4,
+      "neveCm": 2.03,
+      "rafficaMaxKmh": 142.2,
+      "alba": "2026-12-26T07:33",
+      "tramonto": "2026-12-26T16:38"
+     },
+     "cellaModelloLat": 42.466377,
+     "cellaModelloLon": 13.585643,
+     "richiestaLat": 42.46937,
+     "richiestaLon": 13.56506,
+     "richiestaQuotaM": 2912
+    }
+   },
+   "nota": "L'altezza neve del modello è molto bassa (0-3 cm) mentre le webcam mostrano neve al suolo a Campo Imperatore: per la neve usare il satellite come fonte primaria."
+  },
+  "neveSatellite": {
+   "noaaIms": {
+    "url": "https://mapservices.weather.noaa.gov/raster/rest/services/obs/usnic_ims_snow_ice_1km/ImageServer/exportImage",
+    "http": 200,
+    "campioni": {
+     "Fonte Cerreto": "senza-neve",
+     "Campo Imperatore": "neve",
+     "Corno Grande": "neve",
+     "Corno Piccolo": "neve"
+    },
+    "nota": "1 km, senza nuvole: neve a Campo Imperatore, Corno Grande e Corno Piccolo; il pixel di Fonte Cerreto risulta senza neve."
+   },
+   "nasaGibsViirs": {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/{VIIRS_NOAA20|VIIRS_NOAA21}_NDSI_Snow_Cover/default/{data}/GoogleMapsCompatible_Level8/8/{y}/{x}.png",
+    "http": 200,
+    "nota": "Il 26/12 il dato del giorno non è ancora disponibile; dal 17 al 25/12 i punti sono quasi sempre coperti da nuvole, con neve rilevata a tratti su Campo Imperatore, Corno Grande e Corno Piccolo (es. 15-16/12). Campioni in data/raw/fonti/neve/gibs-campioni.json."
+   }
+  }
+ },
+ "notePerimetro": [
+  "In OSM non esiste un elemento chiamato 'Spalle' del Corno Piccolo; vicino ci sono Campanile Livia (2580 m) e Punta dei Due (2608 m), sulla Sella dei Due Corni.",
+  "OSM distingue 'Hotel Campo Imperatore' (node/13823399715, 2130 m) e 'Rifugio Campo Imperatore' (way/120331479, presso la stazione Fontari, DEM ~1949 m)."
+ ],
+ "passoSuccessivoProposto": [
+  "Conferma del bbox [42.4220, 13.5200, 42.4850, 13.5900] e del perimetro.",
+  "Generazione della mappa fotorealistica: DEM Copernicus + 3276 tessere Esri z18 (estate) e versione innevata, painting AI di rifinitura, piramidi Deep Zoom WebP come Gran Sasso.",
+  "Impianti 3D animati (funivia + Fontari + Scindarella) con piloni OSM e stato live da ilgransasso.it.",
+  "Prototipo web (web/) e Worker MCP locale (mcp-worker/) con /api/impianti, /api/webcam (proxy HTTP), /api/neve, /api/meteo.",
+  "Creazione del repo NVerlini/gran-sasso-isometrico solo dopo conferma esplicita."
+ ]
+}

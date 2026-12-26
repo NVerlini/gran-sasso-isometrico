@@ -1,0 +1,152 @@
+{
+  "fonte": "OpenStreetMap (ODbL) + Copernicus DEM GLO-30",
+  "sentieri": [
+    {
+      "id": "cai-101",
+      "ref": "101",
+      "relazioni": [
+        7383528,
+        16740739,
+        16740740,
+        17674499
+      ],
+      "difficolta": "E",
+      "titolo": "Campo Imperatore – Sella dei Grilli",
+      "titoloEn": "Campo Imperatore – Sella dei Grilli",
+      "descrizione": "Sentiero escursionistico che da Campo Imperatore attraversa l'altopiano verso la Sella dei Grilli, con ampie vedute sul Corno Grande.",
+      "descrizioneEn": "Hiking trail crossing the plateau from Campo Imperatore towards Sella dei Grilli, with wide views of Corno Grande."
+    },
+    {
+      "id": "cai-102",
+      "ref": "102",
+      "relazioni": [
+        7383537
+      ],
+      "difficolta": "E",
+      "titolo": "Fonte Cerreto – Campo Imperatore",
+      "titoloEn": "Fonte Cerreto – Campo Imperatore",
+      "descrizione": "Sentiero che sale da Fonte Cerreto verso Campo Imperatore attraverso boschi e pendii del versante aquilano.",
+      "descrizioneEn": "Trail climbing from Fonte Cerreto towards Campo Imperatore through woods and slopes of the L'Aquila side."
+    },
+    {
+      "id": "cai-103",
+      "ref": "103",
+      "relazioni": [
+        7383563
+      ],
+      "difficolta": "EE",
+      "titolo": "Campo Imperatore – Corno Grande",
+      "titoloEn": "Campo Imperatore – Corno Grande",
+      "descrizione": "Itinerario per escursionisti esperti che da Campo Imperatore sale verso la Sella di Monte Aquila e il Corno Grande.",
+      "descrizioneEn": "Route for experienced hikers climbing from Campo Imperatore towards Sella di Monte Aquila and Corno Grande."
+    },
+    {
+      "id": "cai-154",
+      "ref": "154",
+      "relazioni": [
+        7383842
+      ],
+      "difficolta": "EEA",
+      "titolo": "Direttissima del Corno Grande",
+      "titoloEn": "Corno Grande Direttissima",
+      "descrizione": "La Direttissima, via alpinistica attrezzata sulla parete del Corno Grande fino alla Vetta Occidentale (2.912 m).",
+      "descrizioneEn": "The Direttissima, an equipped mountaineering route on the face of Corno Grande up to the Western Summit (2,912 m)."
+    },
+    {
+      "id": "cai-161",
+      "ref": "161",
+      "relazioni": [
+        7383854
+      ],
+      "difficolta": "E",
+      "titolo": "Rifugio Duca degli Abruzzi – Sella di Monte Aquila",
+      "titoloEn": "Rifugio Duca degli Abruzzi – Sella di Monte Aquila",
+      "descrizione": "Breve traversata in quota tra il Rifugio Duca degli Abruzzi e la Sella di Monte Aquila.",
+      "descrizioneEn": "Short high-altitude traverse between Rifugio Duca degli Abruzzi and Sella di Monte Aquila."
+    },
+    {
+      "id": "cai-170",
+      "ref": "170",
+      "relazioni": [
+        16759179
+      ],
+      "difficolta": "E",
+      "titolo": "Sentiero CAI 170",
+      "titoloEn": "CAI Trail 170",
+      "descrizione": "Sentiero escursionistico del versante di Campo Imperatore e del Corno Grande.",
+      "descrizioneEn": "Hiking trail on the Campo Imperatore and Corno Grande side."
+    },
+    {
+      "id": "cai-215",
+      "ref": "215",
+      "relazioni": [
+        7385234
+      ],
+      "difficolta": "E",
+      "titolo": "Campo Imperatore – Monte Aquila",
+      "titoloEn": "Campo Imperatore – Monte Aquila",
+      "descrizione": "Salita da Campo Imperatore verso Monte Aquila (2.494 m), panoramica sull'altopiano e sul Corno Grande.",
+      "descrizioneEn": "Ascent from Campo Imperatore towards Monte Aquila (2,494 m), scenic over the plateau and Corno Grande."
+    },
+    {
+      "id": "ferrata-bafile",
+      "ref": "104",
+      "relazioni": [
+        7383510
+      ],
+      "difficolta": "EEA",
+      "titolo": "Ferrata Bafile",
+      "titoloEn": "Bafile Via Ferrata",
+      "descrizione": "Via ferrata che risale il versante del Corno Grande; percorso attrezzato per escursionisti esperti con equipaggiamento da ferrata.",
+      "descrizioneEn": "Via ferrata climbing the flank of Corno Grande; an equipped route for experienced hikers with ferrata equipment."
+    },
+    {
+      "id": "ferrata-ricci",
+      "ref": "152",
+      "relazioni": [
+        7385357
+      ],
+      "difficolta": "EEA",
+      "titolo": "Ferrata Ricci",
+      "titoloEn": "Ricci Via Ferrata",
+      "descrizione": "Via ferrata del Corno Grande, itinerario attrezzato d'alta quota.",
+      "descrizioneEn": "Via ferrata on Corno Grande, an equipped high-altitude route."
+    },
+    {
+      "id": "ferrata-calderone",
+      "ref": "153",
+      "relazioni": [
+        7383837
+      ],
+      "difficolta": "EEA",
+      "titolo": "Ferrata del Calderone",
+      "titoloEn": "Calderone Via Ferrata",
+      "descrizione": "Via ferrata che percorre la zona del Ghiacciaio del Calderone, tra le vette del Corno Grande.",
+      "descrizioneEn": "Via ferrata running through the Calderone Glacier area, between the summits of Corno Grande."
+    },
+    {
+      "id": "ferrata-danesi",
+      "ref": "107",
+      "relazioni": [
+        7385376
+      ],
+      "difficolta": "EEA",
+      "titolo": "Ferrata Danesi",
+      "titoloEn": "Danesi Via Ferrata",
+      "descrizione": "Via ferrata sul Corno Piccolo, percorso attrezzato tra rocce e creste.",
+      "descrizioneEn": "Via ferrata on Corno Piccolo, an equipped route among rocks and ridges."
+    },
+    {
+      "id": "ferrata-ginepri",
+      "ref": "150",
+      "relazioni": [
+        16750098
+      ],
+      "difficolta": "EEA",
+      "titolo": "Ferrata dei Ginepri",
+      "titoloEn": "Ginepri Via Ferrata",
+      "descrizione": "Via ferrata del gruppo del Corno Piccolo, itinerario attrezzato panoramico.",
+      "descrizioneEn": "Via ferrata in the Corno Piccolo group, a scenic equipped route."
+    }
+  ]
+}

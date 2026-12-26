@@ -1,0 +1,61 @@
+{
+  "id": "gran-sasso",
+  "nome": "Gran Sasso Isometrico",
+  "territorio": {
+    "localita": "Gran Sasso d'Italia",
+    "comune": "L'Aquila",
+    "provincia": "L'Aquila",
+    "siglaProvincia": "AQ",
+    "regione": "Abruzzo",
+    "areaProtetta": "Parco Nazionale del Gran Sasso e Monti della Laga"
+  },
+  "bboxGeo": [
+    42.422,
+    13.52,
+    42.485,
+    13.59
+  ],
+  "bboxArt": [
+    -2594,
+    -3703,
+    3500,
+    713
+  ],
+  "centro": {
+    "lat": 42.4428307,
+    "lon": 13.5577089,
+    "artX": 0,
+    "artY": -1026.9,
+    "quotaDemM": 2130
+  },
+  "camera": {
+    "headingDeg": 315,
+    "pitchDeg": 45,
+    "mpp": 1.5,
+    "tileSize": 512,
+    "zoomMin": 2,
+    "zoomMax": 8,
+    "geoidM": 48
+  },
+  "tile": {
+    "url": "tiles/{z}/{x}/{y}.webp",
+    "urlNeve": "tiles-neve/{z}/{x}/{y}.webp",
+    "formato": "webp",
+    "dimensione": 512,
+    "zoomMin": 2,
+    "zoomMax": 9,
+    "nativo": 8,
+    "sfondo": "#d4dfe6",
+    "sfondoNeve": "#d8e4ef",
+    "conteggio": 643,
+    "conteggioNeve": 643
+  },
+  "crediti": {
+    "osm": "© OpenStreetMap contributors (ODbL)",
+    "dem": "Copernicus DEM GLO-30 Public (ESA / AWS Open Data)",
+    "satellite": "Esri World Imagery",
+    "meteo": "Open-Meteo",
+    "neve": "NOAA IMS",
+    "stazione": "Centro Turistico Gran Sasso (ilgransasso.it)"
+  }
+}

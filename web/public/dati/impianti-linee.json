@@ -1,0 +1,564 @@
+{
+ "fonteGeometrie": "OpenStreetMap contributors (ODbL)",
+ "fonteQuote": "Copernicus DEM GLO-30 Public (ESA / AWS Open Data)",
+ "fonteImpianti": "https://www.ilgransasso.it/piste-e-impianti/",
+ "sistemaCoordinate": "coordinate d'arte isometriche (artX/artY), identiche a quelle dei pin",
+ "impianti": [
+  {
+   "id": "osm-way-30259797",
+   "osm": "way/30259797",
+   "nomeOsm": "Funivia del Gran Sasso d'Italia",
+   "sigla": "FU",
+   "nome": "Funivia del Gran Sasso d'Italia",
+   "nomeEn": "Gran Sasso d'Italia Cable Car",
+   "tipo": "funivia",
+   "aerialway": "cable_car",
+   "posti": 100,
+   "lunghezzaOsmM": 3016,
+   "lunghezzaUfficialeM": 3173,
+   "quotaValleM": 1132,
+   "quotaMonteM": 2130,
+   "altezzaCavoM": 12,
+   "punti": [
+    [
+     -1992.1,
+     -757.6
+    ],
+    [
+     -1677.4,
+     -786.1
+    ],
+    [
+     -1093.3,
+     -881.6
+    ],
+    [
+     -1011.8,
+     -905.4
+    ],
+    [
+     -440.7,
+     -971.1
+    ],
+    [
+     0,
+     -1032.5
+    ]
+   ],
+   "puntiTerra": [
+    [
+     -1992.1,
+     -751.9
+    ],
+    [
+     -1677.4,
+     -780.4
+    ],
+    [
+     -1093.3,
+     -876
+    ],
+    [
+     -1011.8,
+     -899.8
+    ],
+    [
+     -440.7,
+     -965.5
+    ],
+    [
+     0,
+     -1026.9
+    ]
+   ],
+   "piloni": [
+    {
+     "xTerra": -1677.4,
+     "yTerra": -780.4,
+     "xCavo": -1677.4,
+     "yCavo": -786.1,
+     "perpX": 0.137,
+     "perpY": 0.991,
+     "osm": "node/3936226371"
+    },
+    {
+     "xTerra": -1011.8,
+     "yTerra": -899.8,
+     "xCavo": -1011.8,
+     "yCavo": -905.4,
+     "perpX": 0.136,
+     "perpY": 0.991,
+     "osm": "node/4982225861"
+    },
+    {
+     "xTerra": -440.7,
+     "yTerra": -965.5,
+     "xCavo": -440.7,
+     "yCavo": -971.1,
+     "perpX": 0.125,
+     "perpY": 0.992,
+     "osm": "node/4982225860"
+    }
+   ],
+   "stazioni": {
+    "valle": {
+     "xTerra": -1992.1,
+     "yTerra": -751.9,
+     "xCavo": -1992.1,
+     "yCavo": -757.6,
+     "dx": 0.996,
+     "dy": -0.09,
+     "osm": "node/333457155"
+    },
+    "monte": {
+     "xTerra": 0,
+     "yTerra": -1026.9,
+     "xCavo": 0,
+     "yCavo": -1032.5,
+     "dx": 0.99,
+     "dy": -0.138,
+     "osm": "node/333457168"
+    }
+   }
+  },
+  {
+   "id": "osm-way-73030417",
+   "osm": "way/73030417",
+   "nomeOsm": "Fontari",
+   "sigla": "FO",
+   "nome": "Seggiovia Esaposto Fontari",
+   "nomeEn": "Fontari 6-seat Chairlift",
+   "tipo": "seggiovia",
+   "aerialway": "chair_lift",
+   "posti": 6,
+   "lunghezzaOsmM": 923,
+   "lunghezzaUfficialeM": null,
+   "quotaValleM": 1949,
+   "quotaMonteM": 2127,
+   "altezzaCavoM": 8,
+   "punti": [
+    [
+     377.2,
+     -497.3
+    ],
+    [
+     355.5,
+     -523.9
+    ],
+    [
+     330.7,
+     -554.7
+    ],
+    [
+     295.7,
+     -604.2
+    ],
+    [
+     241.7,
+     -684.2
+    ],
+    [
+     230.5,
+     -703.2
+    ],
+    [
+     179,
+     -794.8
+    ],
+    [
+     162.5,
+     -827
+    ],
+    [
+     153.6,
+     -841.5
+    ],
+    [
+     113.6,
+     -894.3
+    ],
+    [
+     68.2,
+     -957.9
+    ]
+   ],
+   "puntiTerra": [
+    [
+     377.2,
+     -493.5
+    ],
+    [
+     355.5,
+     -520.1
+    ],
+    [
+     330.7,
+     -551
+    ],
+    [
+     295.7,
+     -600.5
+    ],
+    [
+     241.7,
+     -680.4
+    ],
+    [
+     230.5,
+     -699.4
+    ],
+    [
+     179,
+     -791
+    ],
+    [
+     162.5,
+     -823.3
+    ],
+    [
+     153.6,
+     -837.7
+    ],
+    [
+     113.6,
+     -890.6
+    ],
+    [
+     68.2,
+     -954.1
+    ]
+   ],
+   "piloni": [
+    {
+     "xTerra": 355.5,
+     "yTerra": -520.1,
+     "xCavo": 355.5,
+     "yCavo": -523.9,
+     "perpX": 0.777,
+     "perpY": -0.629,
+     "osm": "node/3635690830"
+    },
+    {
+     "xTerra": 330.7,
+     "yTerra": -551,
+     "xCavo": 330.7,
+     "yCavo": -554.7,
+     "perpX": 0.802,
+     "perpY": -0.597,
+     "osm": "node/3635690831"
+    },
+    {
+     "xTerra": 295.7,
+     "yTerra": -600.5,
+     "xCavo": 295.7,
+     "yCavo": -604.2,
+     "perpX": 0.824,
+     "perpY": -0.566,
+     "osm": "node/3635690832"
+    },
+    {
+     "xTerra": 241.7,
+     "yTerra": -680.4,
+     "xCavo": 241.7,
+     "yCavo": -684.2,
+     "perpX": 0.835,
+     "perpY": -0.55,
+     "osm": "node/3635690833"
+    },
+    {
+     "xTerra": 230.5,
+     "yTerra": -699.4,
+     "xCavo": 230.5,
+     "yCavo": -703.2,
+     "perpX": 0.87,
+     "perpY": -0.493,
+     "osm": "node/3635690834"
+    },
+    {
+     "xTerra": 179,
+     "yTerra": -791,
+     "xCavo": 179,
+     "yCavo": -794.8,
+     "perpX": 0.876,
+     "perpY": -0.481,
+     "osm": "node/3635690835"
+    },
+    {
+     "xTerra": 162.5,
+     "yTerra": -823.3,
+     "xCavo": 162.5,
+     "yCavo": -827,
+     "perpX": 0.878,
+     "perpY": -0.478,
+     "osm": "node/3635690836"
+    },
+    {
+     "xTerra": 153.6,
+     "yTerra": -837.7,
+     "xCavo": 153.6,
+     "yCavo": -841.5,
+     "perpX": 0.809,
+     "perpY": -0.588,
+     "osm": "node/3635690839"
+    },
+    {
+     "xTerra": 113.6,
+     "yTerra": -890.6,
+     "xCavo": 113.6,
+     "yCavo": -894.3,
+     "perpX": 0.806,
+     "perpY": -0.592,
+     "osm": "node/3635690855"
+    }
+   ],
+   "stazioni": {
+    "valle": {
+     "xTerra": 377.2,
+     "yTerra": -493.5,
+     "xCavo": 377.2,
+     "yCavo": -497.3,
+     "dx": -0.632,
+     "dy": -0.775,
+     "osm": "node/1349481053"
+    },
+    "monte": {
+     "xTerra": 68.2,
+     "yTerra": -954.1,
+     "xCavo": 68.2,
+     "yCavo": -957.9,
+     "dx": -0.581,
+     "dy": -0.814,
+     "osm": "node/866730788"
+    }
+   }
+  },
+  {
+   "id": "osm-way-120331480",
+   "osm": "way/120331480",
+   "nomeOsm": "Scindarella",
+   "sigla": "SC",
+   "nome": "Seggiovia Quadriposto Scindarella",
+   "nomeEn": "Scindarella 4-seat Chairlift",
+   "tipo": "seggiovia",
+   "aerialway": "chair_lift",
+   "posti": 4,
+   "lunghezzaOsmM": 944,
+   "lunghezzaUfficialeM": null,
+   "quotaValleM": 1892,
+   "quotaMonteM": 2191,
+   "altezzaCavoM": 8,
+   "punti": [
+    [
+     586.2,
+     -329.5
+    ],
+    [
+     538.3,
+     -311.8
+    ],
+    [
+     464.1,
+     -295.4
+    ],
+    [
+     397.1,
+     -289.3
+    ],
+    [
+     338.5,
+     -286.9
+    ],
+    [
+     336.9,
+     -286.3
+    ],
+    [
+     273.9,
+     -264.7
+    ],
+    [
+     217.4,
+     -252.4
+    ],
+    [
+     156.1,
+     -245.7
+    ],
+    [
+     110.3,
+     -235
+    ],
+    [
+     81.7,
+     -226.1
+    ],
+    [
+     66.8,
+     -220.8
+    ]
+   ],
+   "puntiTerra": [
+    [
+     586.2,
+     -325.7
+    ],
+    [
+     538.3,
+     -308.1
+    ],
+    [
+     464.1,
+     -291.6
+    ],
+    [
+     397.1,
+     -285.5
+    ],
+    [
+     338.5,
+     -283.1
+    ],
+    [
+     336.9,
+     -282.6
+    ],
+    [
+     273.9,
+     -260.9
+    ],
+    [
+     217.4,
+     -248.7
+    ],
+    [
+     156.1,
+     -241.9
+    ],
+    [
+     110.3,
+     -231.2
+    ],
+    [
+     81.7,
+     -222.4
+    ],
+    [
+     66.8,
+     -217
+    ]
+   ],
+   "piloni": [
+    {
+     "xTerra": 538.3,
+     "yTerra": -308.1,
+     "xCavo": 538.3,
+     "yCavo": -311.8,
+     "perpX": -0.269,
+     "perpY": -0.963,
+     "osm": "node/8690619695"
+    },
+    {
+     "xTerra": 464.1,
+     "yTerra": -291.6,
+     "xCavo": 464.1,
+     "yCavo": -295.4,
+     "perpX": -0.157,
+     "perpY": -0.988,
+     "osm": "node/8690619694"
+    },
+    {
+     "xTerra": 397.1,
+     "yTerra": -285.5,
+     "xCavo": 397.1,
+     "yCavo": -289.3,
+     "perpX": -0.068,
+     "perpY": -0.998,
+     "osm": "node/8690619693"
+    },
+    {
+     "xTerra": 338.5,
+     "yTerra": -283.1,
+     "xCavo": 338.5,
+     "yCavo": -286.9,
+     "perpX": -0.05,
+     "perpY": -0.999,
+     "osm": "node/8690619691"
+    },
+    {
+     "xTerra": 336.9,
+     "yTerra": -282.6,
+     "xCavo": 336.9,
+     "yCavo": -286.3,
+     "perpX": -0.325,
+     "perpY": -0.946,
+     "osm": "node/8690619691"
+    },
+    {
+     "xTerra": 273.9,
+     "yTerra": -260.9,
+     "xCavo": 273.9,
+     "yCavo": -264.7,
+     "perpX": -0.273,
+     "perpY": -0.962,
+     "osm": "node/8690619690"
+    },
+    {
+     "xTerra": 217.4,
+     "yTerra": -248.7,
+     "xCavo": 217.4,
+     "yCavo": -252.4,
+     "perpX": -0.159,
+     "perpY": -0.987,
+     "osm": "node/8690619689"
+    },
+    {
+     "xTerra": 156.1,
+     "yTerra": -241.9,
+     "xCavo": 156.1,
+     "yCavo": -245.7,
+     "perpX": -0.16,
+     "perpY": -0.987,
+     "osm": "node/8690619688"
+    },
+    {
+     "xTerra": 110.3,
+     "yTerra": -231.2,
+     "xCavo": 110.3,
+     "yCavo": -235,
+     "perpX": -0.255,
+     "perpY": -0.967,
+     "osm": "node/8690619687"
+    },
+    {
+     "xTerra": 81.7,
+     "yTerra": -222.4,
+     "xCavo": 81.7,
+     "yCavo": -226.1,
+     "perpX": -0.31,
+     "perpY": -0.951,
+     "osm": "node/8690619686"
+    }
+   ],
+   "stazioni": {
+    "valle": {
+     "xTerra": 586.2,
+     "yTerra": -325.7,
+     "xCavo": 586.2,
+     "yCavo": -329.5,
+     "dx": -0.938,
+     "dy": 0.347,
+     "osm": "node/1349473979"
+    },
+    "monte": {
+     "xTerra": 66.8,
+     "yTerra": -217,
+     "xCavo": 66.8,
+     "yCavo": -220.8,
+     "dx": -0.942,
+     "dy": 0.335,
+     "osm": "node/1349474303"
+    }
+   }
+  }
+ ]
+}
