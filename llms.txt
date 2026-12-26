@@ -1,0 +1,16 @@
+# Gran Sasso Isometrico
+
+> Mappa isometrica interattiva del Gran Sasso d'Italia (L'Aquila, Abruzzo — Parco Nazionale del Gran Sasso e Monti della Laga): Fonte Cerreto, Funivia del Gran Sasso d'Italia, Campo Imperatore, Corno Grande e Corno Piccolo.
+
+- Sito: https://nverlini.github.io/gran-sasso-isometrico/
+- [Luoghi](dati/luoghi.json): 16 luoghi con schede in italiano e inglese.
+- [Webcam ufficiali (5)](dati/webcam.json): Rifugio Duca degli Abruzzi, Funivia, Scindarella, Panoramica, Motrice Scindarella.
+- [Sentieri CAI e ferrate](dati/sentieri.json)
+- [Piste di Campo Imperatore](dati/piste.json): 9 piste.
+- [Impianti](dati/impianti-linee.json): Funivia del Gran Sasso d'Italia, Seggiovia Fontari, Seggiovia Scindarella.
+- Worker: https://gran-sasso-isometrico-mcp.nicolaverlini.workers.dev
+- `GET /api/impianti`: bollettino ufficiale live da ilgransasso.it.
+- `GET /api/webcam` e `GET /api/webcam/img/:id`: webcam ufficiali.
+- `GET /api/neve`: copertura nevosa NOAA IMS 1 km.
+- `GET /api/clima`: clima storico ERA5.
+- Deep link: `?luogo=<id>`.

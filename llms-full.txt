@@ -1,0 +1,55 @@
+# Gran Sasso Isometrico
+
+> Mappa isometrica interattiva del Gran Sasso d'Italia (L'Aquila, Abruzzo — Parco Nazionale del Gran Sasso e Monti della Laga): Fonte Cerreto, Funivia del Gran Sasso d'Italia, Campo Imperatore, Corno Grande e Corno Piccolo.
+
+- Sito: https://nverlini.github.io/gran-sasso-isometrico/
+- [Luoghi](dati/luoghi.json): 16 luoghi con schede in italiano e inglese.
+- [Webcam ufficiali (5)](dati/webcam.json): Rifugio Duca degli Abruzzi, Funivia, Scindarella, Panoramica, Motrice Scindarella.
+- [Sentieri CAI e ferrate](dati/sentieri.json)
+- [Piste di Campo Imperatore](dati/piste.json): 9 piste.
+- [Impianti](dati/impianti-linee.json): Funivia del Gran Sasso d'Italia, Seggiovia Fontari, Seggiovia Scindarella.
+- Worker: https://gran-sasso-isometrico-mcp.nicolaverlini.workers.dev
+- `GET /api/impianti`: bollettino ufficiale live da ilgransasso.it.
+- `GET /api/webcam` e `GET /api/webcam/img/:id`: webcam ufficiali.
+- `GET /api/neve`: copertura nevosa NOAA IMS 1 km.
+- `GET /api/clima`: clima storico ERA5.
+- Deep link: `?luogo=<id>`.
+
+## Luoghi
+- **Corno Grande – Vetta Occidentale** (2912 m): La Vetta Occidentale del Corno Grande, con 2.912 m, è la cima più alta dell'Appennino. Le sue pareti calcaree dominano Campo Imperatore e il Ghiacciaio del Calderone; la salita avviene lungo itinerari alpinistici come la Via Normale e la Direttissima.
+- **Ghiacciaio del Calderone** (2713 m): Il Ghiacciaio del Calderone, adagiato nel circo tra le vette del Corno Grande, è il ghiacciaio più meridionale d'Europa. Oggi si presenta suddiviso in placche di ghiaccio e nevato, ben visibili dall'alto delle creste.
+- **Corno Piccolo** (2655 m): Il Corno Piccolo (2.655 m) è la cima rocciosa a nord del Corno Grande, separata da esso dalla Sella dei Due Corni. È una delle montagne simbolo dell'arrampicata e dell'alpinismo nel Gran Sasso.
+- **Monte Aquila** (2494 m): Monte Aquila (2.494 m) è la montagna tondeggiante che chiude a est l'altopiano di Campo Imperatore. Dalla sua sommità si gode un ampio panorama sul Corno Grande e sulla conca di Campo Imperatore.
+- **Monte Portella** (2385 m): Monte Portella (2.385 m) si trova a ovest del Rifugio Duca degli Abruzzi, lungo la dorsale che separa Campo Imperatore dal versante di Fonte Cerreto.
+- **Passo del Cannone** (2679 m): Il Passo del Cannone (2.679 m) è l'intaglio tra la Vetta Occidentale del Corno Grande e la cresta verso il Corno Piccolo, punto di passaggio della Via Normale al Corno Grande.
+- **Sella di Monte Aquila** (2335 m): La Sella di Monte Aquila (2.335 m) è il valico erboso tra il Rifugio Duca degli Abruzzi e Monte Aquila, crocevia dei sentieri CAI 161 e 103 verso il Corno Grande.
+- **Rifugio Duca degli Abruzzi** (2388 m): Il Rifugio Duca degli Abruzzi (2.388 m), gestito dal CAI di Roma, sorge sul bordo occidentale di Campo Imperatore, sotto Monte Portella. È punto di partenza per le ascensioni al Corno Grande e ospita una webcam ufficiale.
+- **Rifugio Carlo Franchetti** (2433 m): Il Rifugio Carlo Franchetti (2.433 m) si trova sul versante nord del gruppo, presso la Sella dei Due Corni, tra il Corno Grande e il Corno Piccolo. È base per le vie alpinistiche e le ferrate del versante settentrionale.
+- **Rifugio Giuseppe Garibaldi** (2230 m): Il Rifugio Garibaldi (2.230 m), del CAI dell'Aquila, è situato nel Vallone delle Cornacchie, sul versante occidentale sotto il Corno Grande, lungo il sentiero che sale da Fonte Cerreto.
+- **Campo Imperatore – Stazione a monte della funivia** (2130 m): La stazione a monte della Funivia del Gran Sasso d'Italia si trova a 2.130 m, sull'altopiano di Campo Imperatore. Da qui partono le escursioni verso il Corno Grande e i sentieri dell'altopiano, e in inverno si accede alle piste e alle seggiovie Fontari e Scindarella.
+- **Albergo di Campo Imperatore** (2130 m): L'Albergo di Campo Imperatore (2.130 m) è il grande edificio storico accanto alla stazione a monte della funivia, inaugurato nel 1934 insieme alla funivia. Nell'estate del 1943 vi fu tenuto prigioniero Benito Mussolini, prima della liberazione del 12 settembre.
+- **Osservatorio Astronomico d'Abruzzo** (2150 m): La stazione osservativa di Campo Imperatore dell'Osservatorio Astronomico d'Abruzzo (INAF) sorge a circa 2.150 m, poco sopra la stazione a monte della funivia. Le sue cupole ospitano telescopi dedicati allo studio di asteroidi, stelle e galassie.
+- **Giardino Botanico Alpino «Vincenzo Rivera»** (2135 m): Il Giardino Botanico Alpino «Vincenzo Rivera» di Campo Imperatore, gestito dall'Università dell'Aquila, raccoglie e tutela la flora d'alta quota dell'Appennino. È visitabile nel periodo estivo.
+- **Chiesetta della Madonna della Neve** (2130 m): La Chiesetta della Madonna della Neve è la piccola cappella in pietra accanto all'Albergo di Campo Imperatore, a 2.130 m, dedicata alla Madonna venerata in montagna.
+- **Fonte Cerreto** (1125 m): Fonte Cerreto (1.125 m), nel comune dell'Aquila presso Assergi, è la località dove si trova la stazione a valle della Funivia del Gran Sasso d'Italia. Da qui la funivia sale in pochi minuti fino a Campo Imperatore, e partono sentieri verso il Rifugio Garibaldi.
+
+## Sentieri e ferrate
+- **CAI 101** — Campo Imperatore – Sella dei Grilli: 8.81 km, 1908–2340 m
+- **CAI 102** — Fonte Cerreto – Campo Imperatore: 11.8 km, 1120–2258 m
+- **CAI 103** — Campo Imperatore – Corno Grande: 5.71 km, 2041–2714 m
+- **CAI 154** — Direttissima del Corno Grande: 0.43 km, 2621–2872 m
+- **CAI 161** — Rifugio Duca degli Abruzzi – Sella di Monte Aquila: 0.99 km, 2337–2407 m
+- **CAI 170** — Sentiero CAI 170: 5.05 km, 1134–2127 m
+- **CAI 215** — Campo Imperatore – Monte Aquila: 2.95 km, 1847–2126 m
+- **CAI 104** — Ferrata Bafile: 2.32 km, 2325–2689 m
+- **CAI 152** — Ferrata Ricci: 1.28 km, 2395–2687 m
+- **CAI 153** — Ferrata del Calderone: 0.55 km, 2643–2697 m
+- **CAI 107** — Ferrata Danesi: 0.55 km, 2485–2588 m
+- **CAI 150** — Ferrata dei Ginepri: 1.26 km, 2418–2506 m
+
+## Webcam ufficiali
+- **Rifugio Duca degli Abruzzi** (2388 m)
+- **Funivia** (2130 m)
+- **Scindarella** (2191 m)
+- **Panoramica** (2130 m)
+- **Motrice Scindarella** (1892 m)
