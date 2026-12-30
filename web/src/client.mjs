@@ -724,11 +724,22 @@ async function avvia() {
       card.type = "button";
       card.className = "wc-card";
       const img = document.createElement("img");
-      img.src = urlImmagineWebcam(wc, false);
+      const locale = "webcam/" + encodeURIComponent(wc.id) + ".jpg";
       img.alt = lingua === "en" ? wc.nomeEn : wc.nome;
       img.loading = "lazy";
       img.referrerPolicy = "no-referrer";
-      img.onerror = () => { img.style.visibility = "hidden"; };
+      img.onerror = () => {
+        if (!img.dataset.fallback) {
+          img.dataset.fallback = "1";
+          img.src = locale;
+          return;
+        }
+        img.style.visibility = "hidden";
+      };
+      img.onload = () => {
+        img.style.visibility = "visible";
+      };
+      img.src = urlImmagineWebcam(wc, false);
       const info = document.createElement("div");
       info.className = "wc-card-info";
       const strong = document.createElement("strong");
