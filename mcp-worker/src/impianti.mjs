@@ -90,9 +90,15 @@ export function parseImpiantiHtml(html) {
       portata: pulisciTesto(td[2]) || null,
     });
   }
+  const testoPagina = pulisciTesto(html);
+  const orarioM = testoPagina.match(/orari[oi]?[^\d]{0,40}(\d{1,2}[:.]\d{2})\s*(?:[\u2013\u2014\-–—]|alle)\s*(\d{1,2}[:.]\d{2})/i);
+  const orarioImpianti = orarioM
+    ? orarioM[1].replace(".", ":") + " – " + orarioM[2].replace(".", ":")
+    : null;
   const impiantiAperti = impianti.filter((i) => i.aperto).length;
   return {
     stazioneAperta: impiantiAperti > 0,
+    orarioImpianti,
     statoTesto: impiantiAperti > 0 ? "Aperto" : "Chiuso",
     impiantiAperti,
     impiantiTotali: impianti.length,

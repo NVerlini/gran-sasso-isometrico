@@ -11,6 +11,8 @@
 import { creaGestorePuntatori, zoomAdatto, limitaCentro, daAt, livelloPin, luogoPrincipale } from "./contenuti.mjs";
 import { faseLuce, orariSole, oraEsattaRoma } from "./sole.mjs";
 import { creaAnimazioneImpianti } from "./impianti-animazione.mjs";
+import { urlAria, leggiAria, riepilogoAria } from "./aria.mjs";
+import { CHIAVE_TIMBRI, TIMBRI_GS, gradoTimbri, trovaTimbroPerLuogo, trovaTimbroPerSentiero, esitoTimbro, formattaDistanza, testoCondivisioneTimbri, svgIconaTimbro } from "./timbri.mjs";
 
 const RIFERIMENTO_METEO = { lat: 42.4264502, lon: 13.5284647, quotaM: 1120 };
 const CAMPO_IMPERATORE = { lat: 42.4428307, lon: 13.5577089, quotaM: 2130 };
@@ -205,6 +207,11 @@ async function avvia() {
   let impiantiLive = null;
   let neveSatLive = null;
   let climaCaricato = false;
+  let climaDati = null;
+  let soleLive = null;
+  let ariaLive = null;
+  let sentieroSelezionato = null;
+  let timbroAttivo = null;
 
   // Stato manto nevoso della mappa (automatico da satellite / Open-Meteo; param URL solo per test/preview)
   const params = new URLSearchParams(window.location.search);
@@ -451,6 +458,8 @@ async function avvia() {
 
       btn.classList.toggle("attivo", attivo);
       btn.classList.toggle("compatto", !attivo);
+      const tbPin = trovaTimbroPerLuogo(l.id);
+      btn.classList.toggle("timbrato", Boolean(tbPin && leggiTimbri()[tbPin.id]));
       mostraPin(btn);
       btn.style.left = sx.toFixed(1) + "px";
       btn.style.top = sy.toFixed(1) + "px";
@@ -544,6 +553,179 @@ async function avvia() {
     disegnaOverlay();
   }
 
+
+  const timbriEl = document.getElementById("timbri");
+
+  function leggiTimbri() {
+    try { return JSON.parse(localStorage.getItem(CHIAVE_TIMBRI) || "{}"); } catch { return {}; }
+  }
+
+  function salvaTimbro(id) {
+    const t = leggiTimbri();
+    if (!t[id]) t[id] = Date.now();
+    try { localStorage.setItem(CHIAVE_TIMBRI, JSON.stringify(t)); } catch { /* memoria negata */ }
+    return t;
+  }
+
+  function aggiornaRiquadroTimbro(timbro, messaggio = null) {
+    const box = document.getElementById("scheda-timbro");
+    if (!box) return;
+    timbroAttivo = timbro || null;
+    if (!timbro) { box.hidden = true; return; }
+    const salvati = leggiTimbri();
+    const presoIl = salvati[timbro.id];
+    const en = lingua === "en";
+    box.hidden = false;
+    box.classList.toggle("fatto", Boolean(presoIl));
+    document.getElementById("scheda-timbro-icona").innerHTML = svgIconaTimbro(timbro.icona, 20);
+    document.getElementById("scheda-timbro-titolo").textContent = presoIl
+      ? (en ? "CAI Stamp collected" : "Timbro CAI raccolto")
+      : (en ? "CAI Stamp · " + timbro.ref : "Timbro CAI · " + timbro.ref);
+    document.getElementById("scheda-timbro-esito").textContent = messaggio || (presoIl
+      ? (en ? "Collected on " : "Raccolto il ") + new Date(presoIl).toLocaleDateString(en ? "en-US" : "it-IT")
+      : (en ? "Reach this destination and tap Stamp here (GPS)." : "Raggiungi questa meta sul sentiero e premi Timbra qui (GPS)."));
+    const btn = document.getElementById("scheda-timbro-btn");
+    btn.hidden = Boolean(presoIl);
+    btn.textContent = en ? "Stamp here" : "Timbra qui";
+  }
+
+  function leggiPosizioneGps() {
+    return new Promise((resolve) => {
+      if (!navigator.geolocation) { resolve(null); return; }
+      navigator.geolocation.getCurrentPosition(
+        (p) => resolve({ lat: p.coords.latitude, lon: p.coords.longitude, accuracy: p.coords.accuracy }),
+        () => resolve(null),
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 }
+      );
+    });
+  }
+
+  async function timbraMeta(timbro) {
+    if (!timbro) return;
+    const en = lingua === "en";
+    aggiornaRiquadroTimbro(timbro, en ? "Reading GPS position…" : "Lettura posizione GPS…");
+    const pos = await leggiPosizioneGps();
+    if (!pos) {
+      aggiornaRiquadroTimbro(timbro, en ? "GPS unavailable. Enable location services and retry." : "GPS non disponibile. Attiva la posizione e riprova.");
+      return;
+    }
+    const r = esitoTimbro(timbro, pos);
+    if (r.esito === "ok") {
+      salvaTimbro(timbro.id);
+      aggiornaRiquadroTimbro(timbro);
+      aggiornaPannelloTimbri();
+      popolaGuidaSentieri();
+      renderPins();
+    } else if (r.esito === "impreciso") {
+      aggiornaRiquadroTimbro(timbro, en ? "GPS signal not accurate enough. Retry outdoors." : "GPS non abbastanza preciso. Riprova all'aperto.");
+    } else {
+      const dist = formattaDistanza(r.metri, lingua);
+      aggiornaRiquadroTimbro(timbro, en ? "You are " + dist + " away from this destination." : "Sei a " + dist + " da questa meta.");
+    }
+  }
+
+  function aggiornaPannelloTimbri() {
+    if (!timbriEl) return;
+    const salvati = leggiTimbri();
+    const presi = TIMBRI_GS.filter((x) => Boolean(salvati[x.id])).length;
+    const en = lingua === "en";
+    const g = gradoTimbri(presi, lingua);
+
+    const badge = document.getElementById("btn-timbri-count");
+    if (badge) {
+      badge.textContent = String(presi);
+      badge.hidden = presi === 0;
+    }
+    document.getElementById("timbri-titolo").textContent = en ? "CAI Stamps · Gran Sasso" : "Timbri CAI · Gran Sasso";
+    const gradoEl = document.getElementById("timbri-grado");
+    gradoEl.innerHTML = "<strong></strong> · <span></span>";
+    gradoEl.querySelector("strong").textContent = g.nome;
+    gradoEl.querySelector("span").textContent = en
+      ? presi + " of " + TIMBRI_GS.length + (g.prossimo ? " · " + (g.prossimo.da - presi) + " more for «" + g.prossimo.nome + "»" : "")
+      : presi + " su " + TIMBRI_GS.length + (g.prossimo ? " · " + (g.prossimo.da - presi) + " per diventare «" + g.prossimo.nome + "»" : "");
+    document.getElementById("timbri-barra-fill").style.width = Math.round((presi / TIMBRI_GS.length) * 100) + "%";
+    document.getElementById("timbri-spiega").textContent = en
+      ? "Collect GPS stamps along the CAI trails and summits of Gran Sasso. Tap a badge to locate it on the map."
+      : "Raccogli i timbri GPS lungo i sentieri CAI, i rifugi e le vette del Gran Sasso. Tocca un badge per aprirlo sulla mappa.";
+
+    const ul = document.getElementById("timbri-collezione");
+    ul.innerHTML = "";
+    for (const tb of TIMBRI_GS) {
+      const preso = Boolean(salvati[tb.id]);
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "timbro-card" + (preso ? " preso" : "");
+      btn.title = (en ? tb.nomeEn : tb.nome) + " (" + tb.ref + ")";
+      btn.innerHTML = svgIconaTimbro(tb.icona, 22) + '<span></span><span class="timbro-card-ref"></span>';
+      btn.querySelector("span").textContent = en ? tb.nomeEn : tb.nome;
+      btn.querySelector(".timbro-card-ref").textContent = tb.ref;
+      btn.addEventListener("click", () => {
+        const luogo = luoghi.find((x) => x.id === tb.luogoId);
+        if (tb.sentieroId) percorsoAttivo = { tipo: "sentiero", id: tb.sentieroId };
+        chiudiTimbri();
+        if (luogo) apriScheda(luogo, true);
+      });
+      li.appendChild(btn);
+      ul.appendChild(li);
+    }
+
+    const btnCond = document.getElementById("timbri-condividi");
+    if (btnCond) btnCond.textContent = en ? "Share progress" : "Condividi progressi";
+  }
+
+  function chiudiTimbri() {
+    if (!timbriEl) return;
+    timbriEl.hidden = true;
+    document.getElementById("btn-timbri")?.setAttribute("aria-expanded", "false");
+  }
+
+  function apriTimbri() {
+    if (!timbriEl) return;
+    const eraAperto = !timbriEl.hidden;
+    if (eraAperto) { chiudiTimbri(); return; }
+    chiudiGuida();
+    chiudiScheda();
+    chiudiWebcam();
+    if (window.innerWidth <= 680) {
+      document.getElementById("meteo-dettagli").hidden = true;
+      document.getElementById("meteo-toggle").setAttribute("aria-expanded", "false");
+    }
+    aggiornaPannelloTimbri();
+    timbriEl.hidden = false;
+    document.getElementById("btn-timbri")?.setAttribute("aria-expanded", "true");
+  }
+
+  function apriSchedaSentiero(st) {
+    chiudiWebcam();
+    chiudiPannelliMobile();
+    chiudiTimbri();
+    selezionato = null;
+    sentieroSelezionato = st;
+    const en = lingua === "en";
+    document.getElementById("scheda-cat").textContent = (en ? "CAI Trail" : "Sentiero CAI") + " " + st.ref + " · " + st.difficolta;
+    document.getElementById("scheda-nome").textContent = en ? st.titoloEn : st.titolo;
+    document.getElementById("scheda-quota").textContent = st.lunghezzaKm + " km · " + st.quotaMinM + "–" + st.quotaMaxM + " m (Δ " + st.dislivelloM + " m)";
+    const orariEl = document.getElementById("scheda-orari");
+    if (orariEl) orariEl.hidden = true;
+    document.getElementById("scheda-desc").textContent = en ? st.descrizioneEn : st.descrizione;
+    document.getElementById("scheda-coord").textContent = st.centro ? (st.centro.lat.toFixed(4) + "° N, " + st.centro.lon.toFixed(4) + "° E") : "";
+    const firstOsm = String(st.osm || "").split(/s+/)[0];
+    const osmEl = document.getElementById("scheda-osm");
+    osmEl.hidden = !firstOsm;
+    if (firstOsm) osmEl.href = "https://www.openstreetmap.org/" + firstOsm;
+    const logoEl = document.getElementById("scheda-logo");
+    logoEl.hidden = true;
+    logoEl.removeAttribute("src");
+    const linkEl = document.getElementById("scheda-link");
+    linkEl.innerHTML = "";
+    linkEl.hidden = true;
+    schedaEl.classList.remove("con-logo");
+    aggiornaRiquadroTimbro(trovaTimbroPerSentiero(st.id));
+    schedaEl.hidden = false;
+    aggiornaVista();
+  }
+
   function chiudiPannelliMobile() {
     if (window.innerWidth <= 680) {
       guidaEl.hidden = true;
@@ -551,6 +733,7 @@ async function avvia() {
       document.getElementById("btn-webcam").setAttribute("aria-expanded", "false");
       document.getElementById("meteo-dettagli").hidden = true;
       document.getElementById("meteo-toggle").setAttribute("aria-expanded", "false");
+      chiudiTimbri();
     }
   }
 
@@ -558,10 +741,22 @@ async function avvia() {
     chiudiWebcam();
     chiudiPannelliMobile();
     selezionato = l;
+    sentieroSelezionato = null;
+    chiudiTimbri();
     const t = TESTI[lingua];
     document.getElementById("scheda-cat").textContent = lingua === "en" ? l.categoriaEn : l.categoria;
     document.getElementById("scheda-nome").textContent = lingua === "en" ? l.nomeEn : l.nome;
     document.getElementById("scheda-quota").textContent = l.quotaM.toLocaleString("it-IT") + " " + t.quotaSlm;
+    const orariEl = document.getElementById("scheda-orari");
+    if (orariEl) {
+      const orario = l.orari || (l.gruppo === "stazione" ? impiantiLive?.orarioImpianti : null);
+      if (orario) {
+        orariEl.textContent = (lingua === "en" ? "Lifts hours: " : "Orario impianti: ") + orario;
+        orariEl.hidden = false;
+      } else {
+        orariEl.hidden = true;
+      }
+    }
     document.getElementById("scheda-desc").textContent = lingua === "en" ? l.descrizioneEn : l.descrizione;
     document.getElementById("scheda-coord").textContent = l.lat.toFixed(4) + "° N, " + l.lon.toFixed(4) + "° E";
     const osmEl = document.getElementById("scheda-osm");
@@ -591,6 +786,7 @@ async function avvia() {
     }
     linkEl.hidden = links.length === 0;
     schedaEl.classList.toggle("con-logo", Boolean(l.logo));
+    aggiornaRiquadroTimbro(trovaTimbroPerLuogo(l.id));
     schedaEl.hidden = false;
     if (centra) {
       stato.cx = l.artX;
@@ -602,6 +798,8 @@ async function avvia() {
 
   function chiudiScheda() {
     selezionato = null;
+    sentieroSelezionato = null;
+    timbroAttivo = null;
     schedaEl.hidden = true;
     renderPins();
     ridisegnaMappa();
@@ -759,11 +957,15 @@ async function avvia() {
   function popolaGuidaSentieri() {
     const ul = document.getElementById("lista-sentieri");
     ul.innerHTML = "";
+    const salvati = leggiTimbri();
+    const en = lingua === "en";
     for (const st of sentieri) {
       const li = document.createElement("li");
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "sentiero-btn";
+      const tb = trovaTimbroPerSentiero(st.id);
+      const preso = Boolean(tb && salvati[tb.id]);
       btn.innerHTML = `
         <div class="sentiero-top">
           <span class="sentiero-ref">CAI ${st.ref}</span>
@@ -772,17 +974,25 @@ async function avvia() {
         <div class="sentiero-titolo"></div>
         <p class="sentiero-desc"></p>
       `;
-      btn.querySelector(".sentiero-titolo").textContent = lingua === "en" ? st.titoloEn : st.titolo;
-      btn.querySelector(".sentiero-desc").textContent = lingua === "en" ? st.descrizioneEn : st.descrizione;
+      btn.querySelector(".sentiero-titolo").textContent = en ? st.titoloEn : st.titolo;
+      btn.querySelector(".sentiero-desc").textContent = en ? st.descrizioneEn : st.descrizione;
+      if (tb) {
+        const pill = document.createElement("span");
+        pill.className = "sentiero-timbro-pill" + (preso ? " preso" : "");
+        pill.textContent = preso
+          ? (en ? "✓ Stamp: " : "✓ Timbro: ") + (en ? tb.nomeEn : tb.nome)
+          : (en ? "Stamp: " : "Timbro: ") + (en ? tb.nomeEn : tb.nome);
+        btn.appendChild(pill);
+      }
       btn.addEventListener("click", () => {
-        percorsoAttivo = percorsoAttivo && percorsoAttivo.tipo === "sentiero" && percorsoAttivo.id === st.id ? null : { tipo: "sentiero", id: st.id };
+        percorsoAttivo = { tipo: "sentiero", id: st.id };
         if (st.centro?.artX != null) {
           stato.cx = st.centro.artX;
           stato.cy = st.centro.artY;
           if (stato.zoom < 5.8) stato.zoom = 5.9;
         }
-        aggiornaVista();
-        if (window.innerWidth <= 680) chiudiGuida();
+        chiudiGuida();
+        apriSchedaSentiero(st);
       });
       li.appendChild(btn);
       ul.appendChild(li);
@@ -830,6 +1040,7 @@ async function avvia() {
   function aggiornaBoxImpianti() {
     const it = lingua === "it";
     const statoEl = document.getElementById("meteo-impianti-stato");
+    const orarioEl = document.getElementById("meteo-impianti-orario");
     const pillEl = document.getElementById("meteo-imp-pill");
     const guidaBox = document.getElementById("guida-impianti-box");
 
@@ -843,9 +1054,21 @@ async function avvia() {
       pillEl.textContent = (it ? "Impianti " : "Lifts ") + impTxt;
       pillEl.classList.toggle("chiuso", !aperta);
       pillEl.hidden = false;
+      if (orarioEl) {
+        if (impiantiLive.orarioImpianti) {
+          orarioEl.textContent = (it ? "Orario impianti: " : "Lifts hours: ") + impiantiLive.orarioImpianti;
+          orarioEl.hidden = false;
+        } else {
+          orarioEl.hidden = true;
+        }
+      }
+      const rigaOrarioGuida = impiantiLive.orarioImpianti
+        ? `<p style="margin-top:4px"><strong>${it ? "Orario impianti:" : "Lifts hours:"}</strong> ${impiantiLive.orarioImpianti}</p>`
+        : "";
       guidaBox.innerHTML = `
         <h3>${it ? "Stato impianti e piste live" : "Live lifts & slopes"}</h3>
         <p>${statoEl.textContent}</p>
+        ${rigaOrarioGuida}
         <p style="margin-top:6px"><a href="https://www.ilgransasso.it/piste-e-impianti/" target="_blank" rel="noopener noreferrer">${it ? "Dettaglio ufficiale su ilgransasso.it ↗" : "Official details on ilgransasso.it ↗"}</a></p>
       `;
     } else {
@@ -853,6 +1076,7 @@ async function avvia() {
         ? "Consulta il bollettino ufficiale aggiornato su ilgransasso.it."
         : "Check the live official bulletin on ilgransasso.it.";
       pillEl.hidden = true;
+      if (orarioEl) orarioEl.hidden = true;
       guidaBox.innerHTML = `
         <h3>${it ? "Campo Imperatore – Gran Sasso" : "Campo Imperatore – Gran Sasso"}</h3>
         <p>${it ? "Funivia del Gran Sasso d'Italia da Fonte Cerreto a Campo Imperatore, seggiovie Fontari e Scindarella e 9 piste da sci a Campo Imperatore." : "Gran Sasso d'Italia cable car from Fonte Cerreto to Campo Imperatore, Fontari and Scindarella chairlifts and 9 ski slopes at Campo Imperatore."}</p>
@@ -964,6 +1188,7 @@ async function avvia() {
       wcPinEls.get(wc.id).querySelector(".pin-lbl").textContent = lingua === "en" ? wc.nomeEn : wc.nome;
     }
     if (selezionato) apriScheda(selezionato, false);
+    if (sentieroSelezionato) apriSchedaSentiero(sentieroSelezionato);
     if (webcamAttiva) apriWebcam(webcamAttiva, false);
     popolaGuidaWebcam();
     popolaGuidaSentieri();
@@ -972,6 +1197,9 @@ async function avvia() {
     aggiornaListaRicerca();
     aggiornaLuceEOrario();
     aggiornaTestoMeteo();
+    disegnaAria();
+    disegnaClima();
+    aggiornaPannelloTimbri();
   }
 
   document.getElementById("btn-lingua").addEventListener("click", () => {
@@ -1049,10 +1277,29 @@ async function avvia() {
   document.getElementById("centra").addEventListener("click", centraMappa);
 
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { chiudiScheda(); chiudiWebcam(); chiudiGuida(); }
+    if (e.key === "Escape") { chiudiScheda(); chiudiWebcam(); chiudiGuida(); chiudiTimbri(); }
     if (e.key === "+" || e.key === "=") { stato.zoom += 0.5; aggiornaVista(); }
     if (e.key === "-") { stato.zoom -= 0.5; aggiornaVista(); }
   });
+
+  document.getElementById("btn-timbri")?.addEventListener("click", apriTimbri);
+  document.getElementById("timbri-chiudi")?.addEventListener("click", chiudiTimbri);
+  document.getElementById("scheda-timbro-btn")?.addEventListener("click", () => { if (timbroAttivo) timbraMeta(timbroAttivo); });
+  document.getElementById("timbri-condividi")?.addEventListener("click", async () => {
+    const testo = testoCondivisioneTimbri(leggiTimbri(), lingua);
+    const esitoEl = document.getElementById("timbri-condividi-esito");
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Gran Sasso Isometrico", text: testo, url: location.href });
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(testo);
+      }
+      if (esitoEl) esitoEl.textContent = lingua === "en" ? "Copied!" : "Copiato!";
+    } catch {
+      if (esitoEl) esitoEl.textContent = testo;
+    }
+  });
+  aggiornaPannelloTimbri();
 
   // Widget Meteo toggle
   const meteoToggle = document.getElementById("meteo-toggle");
@@ -1074,7 +1321,7 @@ async function avvia() {
     const ms = Date.now();
     const t = TESTI[lingua];
     document.getElementById("orologio-roma").textContent = oraEsattaRoma(ms);
-    const info = faseLuce(ms, null);
+    const info = faseLuce(ms, soleLive);
     if (appEl.dataset.luce !== info.fase) appEl.dataset.luce = info.fase;
     if (document.documentElement.dataset.luce !== info.fase) {
       document.documentElement.dataset.luce = info.fase;
@@ -1084,7 +1331,9 @@ async function avvia() {
     const coloreTema = COLORE_TEMA[info.fase] || COLORE_TEMA.giorno;
     if (temaEl && temaEl.getAttribute("content") !== coloreTema) temaEl.setAttribute("content", coloreTema);
     document.getElementById("meteo-fase").textContent = t.fasi[info.fase] || info.fase;
-    document.getElementById("meteo-sole-breve").textContent = `☀ ${info.alba || "--:--"} · ☾ ${info.tramonto || "--:--"}`;
+    const lblAlba = lingua === "en" ? "Sunrise" : "Alba";
+    const lblTram = lingua === "en" ? "Sunset" : "Tramonto";
+    document.getElementById("meteo-sole-breve").textContent = `${lblAlba} ${info.alba || "--:--"} · ${lblTram} ${info.tramonto || "--:--"}`;
   }
 
   function aggiornaTestoMeteo() {
@@ -1112,7 +1361,7 @@ async function avvia() {
         const vv = Number.isFinite(meteoLive.vetta.wind_speed_10m) ? Math.round(meteoLive.vetta.wind_speed_10m) + " km/h" : "";
         document.getElementById("meteo-quota-vento").textContent = vv ? vt + " · " + vv : vt;
       }
-      document.getElementById("meteo-aria").textContent = descriviAqi(aria?.european_aqi, lingua);
+      disegnaAria();
     }
 
     const satEl = document.getElementById("meteo-neve-sat");
@@ -1127,11 +1376,94 @@ async function avvia() {
     }
   }
 
+  function disegnaAria() {
+    const box = document.getElementById("aria-details");
+    const testa = document.getElementById("aria-summary");
+    const corpo = document.getElementById("aria-corpo");
+    if (!box || !testa || !corpo) return;
+    const r = riepilogoAria(ariaLive, lingua);
+    if (!r) { box.hidden = true; return; }
+    box.hidden = false;
+    testa.setAttribute("aria-label", r.descrizione);
+    testa.replaceChildren();
+    const tit = document.createElement("span");
+    tit.className = "aria-titolo";
+    tit.textContent = r.titolo;
+    testa.appendChild(tit);
+    const pill = document.createElement("span");
+    if (r.classe) {
+      pill.className = "aria-pill aria-" + r.classe;
+      const punto = document.createElement("span");
+      punto.className = "aria-punto";
+      punto.setAttribute("aria-hidden", "true");
+      pill.append(punto, r.etichetta + " · " + r.eaqi);
+    } else {
+      pill.className = "aria-pill aria-nd";
+      pill.textContent = lingua === "en" ? "Details" : "Dettagli";
+    }
+    const freccia = document.createElement("span");
+    freccia.className = "aria-freccia";
+    freccia.setAttribute("aria-hidden", "true");
+    testa.append(pill, freccia);
+
+    corpo.replaceChildren();
+    if (r.valori.length) {
+      const val = document.createElement("div");
+      val.className = "aria-valori";
+      for (const [nome, testo] of r.valori) {
+        const sp = document.createElement("span");
+        const b = document.createElement("b");
+        b.textContent = nome;
+        sp.append(b, " " + testo);
+        val.appendChild(sp);
+      }
+      corpo.appendChild(val);
+    }
+    if (r.uv) {
+      const el = document.createElement("div");
+      el.className = "aria-extra";
+      const b = document.createElement("b");
+      b.textContent = lingua === "en" ? "UV index" : "Indice UV";
+      el.append(b, r.uv.testo);
+      corpo.appendChild(el);
+    }
+    if (r.pollini) {
+      const el = document.createElement("div");
+      el.className = "aria-extra";
+      const b = document.createElement("b");
+      b.textContent = lingua === "en" ? "Pollen" : "Pollini";
+      el.append(b, r.pollini.testo);
+      corpo.appendChild(el);
+    }
+    const fonte = document.createElement("div");
+    fonte.className = "aria-fonte";
+    fonte.textContent = (r.valori.length ? r.unita + " · " : "") + r.fonte;
+    corpo.appendChild(fonte);
+  }
+
+  function disegnaClima() {
+    if (!climaDati) return;
+    const box = document.getElementById("clima-contenuto");
+    if (!box) return;
+    const it = lingua === "it";
+    const fmt = (v) => (typeof v === "number" ? (it ? v.toFixed(1).replace(".", ",") : v.toFixed(1)) + "°" : "–");
+    const r = climaDati.riepilogoAnnuale;
+    const rows = climaDati.mesi.map((m) => {
+      const nomeMese = m.meseNum ? TESTI[lingua].mesi[m.meseNum - 1] : m.mese;
+      return `<tr><td>${nomeMese}</td><td>${fmt(m.tempMinC)} / ${fmt(m.tempMaxC)}</td><td>${m.pioggiaMm} mm</td><td>${m.neveCm ?? 0} cm</td></tr>`;
+    }).join("");
+    box.innerHTML = `
+      <p class="clima-riep">${it ? "Media annua" : "Annual mean"}: <strong>${fmt(r.tempMediaC)}</strong> · ${it ? "Pioggia" : "Rain"}: <strong>${r.pioggiaTotaleMm} mm</strong> · ${it ? "Neve" : "Snow"}: <strong>${r.neveTotaleCm ?? 0} cm</strong></p>
+      <table class="clima-tab"><thead><tr><th>${it ? "Mese" : "Month"}</th><th>Min/Max</th><th>${it ? "Pioggia" : "Rain"}</th><th>${it ? "Neve" : "Snow"}</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="aria-fonte" style="margin-top:6px">Open-Meteo · ERA5 (CC BY 4.0)</p>
+    `;
+  }
+
   async function caricaDatiLive() {
-    const uPiana = `https://api.open-meteo.com/v1/forecast?latitude=${RIFERIMENTO_METEO.lat}&longitude=${RIFERIMENTO_METEO.lon}&elevation=${RIFERIMENTO_METEO.quotaM}&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m,snow_depth&timezone=Europe%2FRome&forecast_days=1`;
+    const uPiana = `https://api.open-meteo.com/v1/forecast?latitude=${RIFERIMENTO_METEO.lat}&longitude=${RIFERIMENTO_METEO.lon}&elevation=${RIFERIMENTO_METEO.quotaM}&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m,snow_depth&daily=sunrise,sunset&timezone=Europe%2FRome&forecast_days=1`;
     const uQuota = `https://api.open-meteo.com/v1/forecast?latitude=${CAMPO_IMPERATORE.lat}&longitude=${CAMPO_IMPERATORE.lon}&elevation=${CAMPO_IMPERATORE.quotaM}&current=temperature_2m,wind_speed_10m,snow_depth&timezone=Europe%2FRome&forecast_days=1`;
     const uVetta = `https://api.open-meteo.com/v1/forecast?latitude=${CORNO_GRANDE.lat}&longitude=${CORNO_GRANDE.lon}&elevation=${CORNO_GRANDE.quotaM}&current=temperature_2m,wind_speed_10m,snow_depth&timezone=Europe%2FRome&forecast_days=1`;
-    const uAria = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${RIFERIMENTO_METEO.lat}&longitude=${RIFERIMENTO_METEO.lon}&current=european_aqi&timezone=Europe%2FRome`;
+    const uAria = urlAria(RIFERIMENTO_METEO.lat, RIFERIMENTO_METEO.lon);
 
     const jobs = [
       fetch(uPiana).then((r) => r.ok ? r.json() : null).catch(() => null),
@@ -1145,6 +1477,11 @@ async function avvia() {
     }
 
     const [piana, quota, vetta, aria, satNeve, imp] = await Promise.all(jobs);
+    if (piana?.daily?.sunrise?.[0] && piana?.daily?.sunset?.[0]) {
+      soleLive = { alba: piana.daily.sunrise[0], tramonto: piana.daily.sunset[0] };
+      aggiornaLuceEOrario();
+    }
+    ariaLive = leggiAria(aria, "Gran Sasso");
     if (piana?.current) {
       meteoLive = { piana: piana.current, quota: quota?.current || null, vetta: vetta?.current || null, aria: aria?.current || null };
     }
@@ -1162,6 +1499,8 @@ async function avvia() {
     }
     aggiornaBoxImpianti();
     aggiornaTestoMeteo();
+    disegnaAria();
+    if (selezionato) apriScheda(selezionato, false);
   }
 
   // Lazy load Clima 12 mesi (ERA5) quando l'utente apre il <details>
