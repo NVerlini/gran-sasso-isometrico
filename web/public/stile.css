@@ -1575,3 +1575,72 @@ textarea,
     border-radius: 16px 16px 0 0;
   }
 }
+
+/* Bollettino valanghe Meteomont (EAWS) */
+.valanghe-box { display: flex; flex-direction: column; gap: 5px; }
+.eaws-riga { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.eaws-ico { flex: 0 0 auto; border-radius: 4px; display: block; }
+.eaws-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  white-space: nowrap;
+}
+.eaws-meta { font-size: 11.5px; color: var(--testo-tenue, #5b6472); line-height: 1.35; }
+.eaws-link { font-size: 12px; font-weight: 600; color: var(--accento, #1e5aa8); text-decoration: none; }
+.eaws-link:hover { text-decoration: underline; }
+
+/* Zero termico e vento in quota (24-48 h) */
+.quota-corpo { margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+.quota-riep { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 11.5px; }
+.quota-riep > div {
+  background: rgba(15, 23, 42, 0.045); border-radius: 8px; padding: 5px 7px;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.quota-riep span { font-size: 10.5px; color: var(--testo-tenue, #5b6472); }
+.quota-riep strong { font-size: 12px; white-space: nowrap; }
+.quota-tab { width: 100%; border-collapse: collapse; font-size: 11px; }
+.quota-tab th, .quota-tab td { padding: 3px 4px; text-align: right; border-bottom: 1px solid rgba(15, 23, 42, 0.08); white-space: nowrap; }
+.quota-tab th:first-child, .quota-tab td:first-child { text-align: left; }
+.quota-tab th { font-weight: 600; color: var(--testo-tenue, #5b6472); }
+
+/* Profilo altimetrico sentieri e download GPX */
+.scheda-profilo {
+  margin: 8px 0 6px; padding: 8px 10px; border-radius: 10px;
+  background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(15, 23, 42, 0.09);
+}
+.profilo-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.profilo-metriche { font-size: 11.5px; font-weight: 600; color: var(--testo, #1e293b); }
+.profilo-readout { font-size: 11px; color: var(--accento, #1e5aa8); font-weight: 600; min-height: 15px; }
+.profilo-svg { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: crosshair; }
+.profilo-svg .asse { stroke: rgba(15, 23, 42, 0.25); stroke-width: 1; }
+.profilo-svg .griglia { stroke: rgba(15, 23, 42, 0.1); stroke-dasharray: 2 3; stroke-width: 1; }
+.profilo-svg .area { fill: rgba(30, 90, 168, 0.16); }
+.profilo-svg .linea { fill: none; stroke: #1e5aa8; stroke-width: 2; stroke-linejoin: round; }
+.profilo-svg .cursore { stroke: #d97706; stroke-width: 1.2; stroke-dasharray: 2 2; }
+.profilo-svg .cursore-pt { fill: #d97706; stroke: #fff; stroke-width: 1.5; }
+.profilo-svg .lbl-y, .profilo-svg .lbl-x { font-size: 9.5px; fill: #475569; font-family: system-ui, sans-serif; }
+.profilo-azioni { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.profilo-attr { font-size: 10px; color: var(--testo-tenue, #64748b); }
+.btn-gpx {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(30, 90, 168, 0.35);
+  background: rgba(30, 90, 168, 0.08); color: #1e4b8f; font-size: 12px; font-weight: 600;
+  cursor: pointer;
+}
+.btn-gpx:hover { background: rgba(30, 90, 168, 0.16); }
+
+/* Bus & fermate OSM nella Guida */
+.bus-sub { font-size: 11.5px; font-weight: 600; margin: 8px 0 4px; color: var(--testo-tenue, #475569); }
+.bus-fermate { display: flex; flex-wrap: wrap; gap: 5px; }
+.bus-stop-btn, .bus-stop-tag {
+  font-size: 11.5px; padding: 3px 8px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06); color: var(--testo, #1e293b);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+.bus-stop-btn { cursor: pointer; font-weight: 600; color: #1e4b8f; background: rgba(30, 90, 168, 0.08); border-color: rgba(30, 90, 168, 0.3); }
+.bus-stop-btn:hover { background: rgba(30, 90, 168, 0.16); }
+.nowrap { white-space: nowrap; }
+
+/* Polish timbri grado + mobile safe bottom padding */
+.timbri-grado { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+#timbri .timbri-corpo { padding-bottom: max(20px, env(safe-area-inset-bottom)); }

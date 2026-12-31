@@ -12,6 +12,9 @@ import { creaGestorePuntatori, zoomAdatto, limitaCentro, daAt, livelloPin, luogo
 import { faseLuce, orariSole, oraEsattaRoma } from "./sole.mjs";
 import { creaAnimazioneImpianti } from "./impianti-animazione.mjs";
 import { urlAria, leggiAria, riepilogoAria } from "./aria.mjs";
+import { preparaValangheUi } from "./valanghe.mjs";
+import { riepilogoQuota, direzioneVento } from "./quota.mjs";
+import { svgProfilo, creaGpx, nomeFileGpx, formatTempo } from "./sentieri-profilo.mjs";
 import { CHIAVE_TIMBRI, TIMBRI_GS, gradoTimbri, trovaTimbroPerLuogo, trovaTimbroPerSentiero, esitoTimbro, formattaDistanza, testoCondivisioneTimbri, svgIconaTimbro } from "./timbri.mjs";
 
 const RIFERIMENTO_METEO = { lat: 42.4264502, lon: 13.5284647, quotaM: 1120 };
@@ -67,6 +70,13 @@ const TESTI = {
     accessoRoma: "Da Roma: Autostrada A24 direzione L'Aquila-Teramo, uscita Assergi, poi la strada per Fonte Cerreto (1.125 m), stazione a valle della funivia.",
     accessoFunivia: "Funivia del Gran Sasso d'Italia: collega Fonte Cerreto a Campo Imperatore (2.130 m) in pochi minuti, lungo un tracciato di 3.173 m.",
     accessoParcheggi: "A Campo Imperatore si trovano l'Albergo di Campo Imperatore, l'Osservatorio Astronomico, il Giardino Botanico Alpino e le partenze dei sentieri verso il Corno Grande.",
+    busTitolo: "Autobus e trasporto pubblico",
+    busAma: "AMA L'Aquila — Linea M6 / M6F: collegamento tra L'Aquila (Terminalbus «Lorenzo Natali») e Base Funivia Fonte Cerreto via Paganica, Camarda, Assergi e INFN.",
+    busTua: "TUA Abruzzo: collegamenti regionali da Roma e dall'Abruzzo fino a L'Aquila (Terminalbus Collemaggio), in coincidenza con la linea AMA M6.",
+    busFermateTitolo: "Fermate mappate su OpenStreetMap:",
+    busFermataFunivia: "Funivia Fonte Cerreto (1.125 m)",
+    busLinkAma: "Linee e orari AMA L'Aquila ↗",
+    busLinkTua: "Linee regionali TUA Abruzzo ↗",
     sicurezzaTitolo: "Sicurezza in montagna",
     sicNue: "Numero Unico di Emergenza (attiva anche il Soccorso Alpino CNSAS Abruzzo)",
     sicValanghe: "Bollettino neve e valanghe",
@@ -123,6 +133,13 @@ const TESTI = {
     accessoRoma: "From Rome: A24 motorway towards L'Aquila-Teramo, Assergi exit, then the road to Fonte Cerreto (1,125 m), the cable car valley station.",
     accessoFunivia: "Gran Sasso d'Italia cable car: connects Fonte Cerreto to Campo Imperatore (2,130 m) in a few minutes, along a 3,173 m line.",
     accessoParcheggi: "At Campo Imperatore you will find the Campo Imperatore Hotel, the Astronomical Observatory, the Alpine Botanical Garden and the trailheads towards Corno Grande.",
+    busTitolo: "Public transport & buses",
+    busAma: "AMA L'Aquila — Line M6 / M6F: urban bus between L'Aquila (Terminalbus «Lorenzo Natali») and Fonte Cerreto cable car valley station via Paganica, Camarda, Assergi and INFN.",
+    busTua: "TUA Abruzzo: regional buses from Rome and Abruzzo to L'Aquila (Terminalbus Collemaggio), connecting with AMA line M6.",
+    busFermateTitolo: "Stops mapped on OpenStreetMap:",
+    busFermataFunivia: "Funivia Fonte Cerreto (1,125 m)",
+    busLinkAma: "AMA L'Aquila lines & timetables ↗",
+    busLinkTua: "TUA Abruzzo regional lines ↗",
     sicurezzaTitolo: "Mountain safety",
     sicNue: "European Emergency Number (also dispatches CNSAS Abruzzo Mountain Rescue)",
     sicValanghe: "Snow & avalanche bulletin",
@@ -210,6 +227,8 @@ async function avvia() {
   let climaDati = null;
   let soleLive = null;
   let ariaLive = null;
+  let valangheLive = null;
+  let quotaLive = null;
   let sentieroSelezionato = null;
   let timbroAttivo = null;
 
@@ -696,6 +715,92 @@ async function avvia() {
     document.getElementById("btn-timbri")?.setAttribute("aria-expanded", "true");
   }
 
+
+  function scaricaGpxSentiero(st) {
+    if (!st?.trattiGeo?.length) return;
+    const en = lingua === "en";
+    const nome = "CAI " + st.ref + " — " + (en ? st.titoloEn : st.titolo);
+    const xml = creaGpx({ nome, tratti: st.trattiGeo });
+    const blob = new Blob([xml], { type: "application/gpx+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = nomeFileGpx(st.ref, st.titolo);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function aggiornaRiquadroProfilo(st) {
+    const box = document.getElementById("scheda-profilo");
+    if (!box) return;
+    if (!st || !Array.isArray(st.profilo) || !st.profilo.length) {
+      box.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+    const en = lingua === "en";
+    const parts = [];
+    if (Number.isFinite(st.dislivelloPosM)) parts.push(`D+ ${st.dislivelloPosM} m`);
+    if (Number.isFinite(st.dislivelloNegM)) parts.push(`D− ${st.dislivelloNegM} m`);
+    if (Number.isFinite(st.tempoMin)) parts.push((en ? "Est. " : "Tempo CAI ") + formatTempo(st.tempoMin, lingua));
+    const svg = svgProfilo(st.profilo, { lang: lingua, quotaMin: st.quotaMinM, quotaMax: st.quotaMaxM });
+    const haGpx = Array.isArray(st.trattiGeo) && st.trattiGeo.length > 0;
+    box.innerHTML = `
+      <div class="profilo-testa">
+        <span class="profilo-metriche">${parts.join(" · ")}</span>
+        <span class="profilo-readout" aria-live="polite"></span>
+      </div>
+      ${svg}
+      <div class="profilo-azioni">
+        <span class="profilo-attr">© OpenStreetMap (ODbL) · Copernicus DEM</span>
+        ${haGpx ? `<button type="button" class="btn-gpx">${en ? "Download GPX" : "Scarica GPX"}</button>` : ""}
+      </div>
+    `;
+    box.hidden = false;
+
+    const svgEl = box.querySelector(".profilo-svg");
+    const readout = box.querySelector(".profilo-readout");
+    if (svgEl && readout) {
+      const curs = svgEl.querySelector(".cursore");
+      const pt = svgEl.querySelector(".cursore-pt");
+      const ml = Number(svgEl.dataset.ml), mr = Number(svgEl.dataset.mr);
+      const mt = Number(svgEl.dataset.mt), mb = Number(svgEl.dataset.mb);
+      const dMax = Number(svgEl.dataset.dmax) || 1;
+      const eMin = Number(svgEl.dataset.emin), eMax = Number(svgEl.dataset.emax);
+      const w = 300 - ml - mr, h = 112 - mt - mb;
+      const aggiornaCursore = (clientX) => {
+        const rect = svgEl.getBoundingClientRect();
+        if (!rect.width) return;
+        const xSvg = ((clientX - rect.left) / rect.width) * 300;
+        const frac = Math.min(1, Math.max(0, (xSvg - ml) / w));
+        const dTarget = frac * dMax;
+        let best = st.profilo[0];
+        let bestDiff = Infinity;
+        for (const p of st.profilo) {
+          const diff = Math.abs(p[0] - dTarget);
+          if (diff < bestDiff) { bestDiff = diff; best = p; }
+        }
+        const cx = ml + (best[0] / dMax) * w;
+        const cy = mt + (1 - (best[1] - eMin) / (eMax - eMin)) * h;
+        curs.setAttribute("x1", cx.toFixed(1));
+        curs.setAttribute("x2", cx.toFixed(1));
+        curs.hidden = false;
+        pt.setAttribute("cx", cx.toFixed(1));
+        pt.setAttribute("cy", cy.toFixed(1));
+        pt.hidden = false;
+        const kmStr = en ? best[0].toFixed(2) : best[0].toFixed(2).replace(".", ",");
+        readout.textContent = `${kmStr} km · ${best[1]} m`;
+      };
+      svgEl.addEventListener("pointermove", (e) => aggiornaCursore(e.clientX));
+      svgEl.addEventListener("pointerdown", (e) => aggiornaCursore(e.clientX));
+      svgEl.addEventListener("pointerleave", () => { curs.hidden = true; pt.hidden = true; readout.textContent = ""; });
+    }
+    const btnGpx = box.querySelector(".btn-gpx");
+    if (btnGpx) btnGpx.addEventListener("click", () => scaricaGpxSentiero(st));
+  }
+
   function apriSchedaSentiero(st) {
     chiudiWebcam();
     chiudiPannelliMobile();
@@ -721,6 +826,7 @@ async function avvia() {
     linkEl.innerHTML = "";
     linkEl.hidden = true;
     schedaEl.classList.remove("con-logo");
+    aggiornaRiquadroProfilo(st);
     aggiornaRiquadroTimbro(trovaTimbroPerSentiero(st.id));
     schedaEl.hidden = false;
     aggiornaVista();
@@ -746,6 +852,7 @@ async function avvia() {
     const t = TESTI[lingua];
     document.getElementById("scheda-cat").textContent = lingua === "en" ? l.categoriaEn : l.categoria;
     document.getElementById("scheda-nome").textContent = lingua === "en" ? l.nomeEn : l.nome;
+    aggiornaRiquadroProfilo(null);
     document.getElementById("scheda-quota").textContent = l.quotaM.toLocaleString("it-IT") + " " + t.quotaSlm;
     const orariEl = document.getElementById("scheda-orari");
     if (orariEl) {
@@ -910,6 +1017,10 @@ async function avvia() {
   document.getElementById("btn-guida").addEventListener("click", () => apriGuida("piste"));
   document.getElementById("btn-webcam").addEventListener("click", () => apriGuida("webcam"));
   document.getElementById("guida-chiudi").addEventListener("click", chiudiGuida);
+  document.getElementById("btn-fermata-funivia")?.addEventListener("click", () => {
+    const fc = luoghi.find((x) => x.id === "fonte-cerreto" || /fonte cerreto/i.test(x.nome));
+    if (fc) { chiudiGuida(); apriScheda(fc, true); }
+  });
   for (const b of document.querySelectorAll(".guida-tab")) {
     b.addEventListener("click", () => selezionaTabGuida(b.dataset.tab));
   }
@@ -1197,6 +1308,8 @@ async function avvia() {
     aggiornaListaRicerca();
     aggiornaLuceEOrario();
     aggiornaTestoMeteo();
+    disegnaValanghe();
+    disegnaQuota();
     disegnaAria();
     disegnaClima();
     aggiornaPannelloTimbri();
@@ -1376,6 +1489,85 @@ async function avvia() {
     }
   }
 
+
+  function disegnaValanghe() {
+    const box = document.getElementById("valanghe-box");
+    if (!box) return;
+    const v = preparaValangheUi(valangheLive, lingua);
+    box.replaceChildren();
+    const h3 = document.createElement("h3");
+    h3.textContent = v.titolo;
+    box.appendChild(h3);
+    if (v.disponibile) {
+      const riga = document.createElement("div");
+      riga.className = "eaws-riga";
+      riga.innerHTML = v.iconaSvg;
+      const badge = document.createElement("span");
+      badge.className = "eaws-badge";
+      badge.style.background = v.colore;
+      badge.style.color = v.testoColore;
+      badge.textContent = `${v.scala} · ${v.nome}`;
+      riga.appendChild(badge);
+      box.appendChild(riga);
+      const meta = document.createElement("p");
+      meta.className = "eaws-meta";
+      const parti = [v.settore, v.dataTxt ? (lingua === "en" ? "Issued " : "Emesso ") + v.dataTxt : ""].filter(Boolean);
+      meta.textContent = parti.join(" · ");
+      box.appendChild(meta);
+    }
+    const a = document.createElement("a");
+    a.className = "eaws-link";
+    a.href = v.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = v.linkTesto;
+    box.appendChild(a);
+  }
+
+  function disegnaQuota() {
+    const box = document.getElementById("quota-details");
+    const testa = document.getElementById("quota-summary");
+    const corpo = document.getElementById("quota-corpo");
+    if (!box || !testa || !corpo) return;
+    if (!quotaLive) { box.hidden = true; return; }
+    const en = lingua === "en";
+    box.hidden = false;
+    testa.replaceChildren();
+    const tit = document.createElement("span");
+    tit.className = "aria-titolo";
+    tit.textContent = en ? "Freezing level & summit wind (48 h)" : "Zero termico e vento in quota (48 h)";
+    const pill = document.createElement("span");
+    pill.className = "aria-pill aria-nd";
+    pill.textContent = quotaLive.zeroTermicoAttualeM != null
+      ? `0°C ${quotaLive.zeroTermicoAttualeM.toLocaleString("it-IT")} m`
+      : `${quotaLive.ventoMax24Kmh} km/h`;
+    const freccia = document.createElement("span");
+    freccia.className = "aria-freccia";
+    freccia.setAttribute("aria-hidden", "true");
+    testa.append(tit, pill, freccia);
+
+    const righe = quotaLive.fasce.map((f) => {
+      const zt = f.zeroTermicoM != null ? f.zeroTermicoM.toLocaleString("it-IT") + " m" : "–";
+      const dir = direzioneVento(f.dirDeg, lingua);
+      const vn = f.ventoKmh != null ? `${f.ventoKmh}${f.rafficheKmh ? "/" + f.rafficheKmh : ""} km/h${dir ? " " + dir : ""}` : "–";
+      const nv = f.neveCm > 0 ? f.neveCm + " cm" : "0 cm";
+      return `<tr><td>${f.giorno} ${f.ora}</td><td>${zt}</td><td>${vn}</td><td>${nv}</td></tr>`;
+    }).join("");
+
+    corpo.innerHTML = `
+      <div class="quota-riep">
+        <div><span>${en ? "0°C level (48h)" : "Zero termico"}</span><strong>${quotaLive.zeroTermicoMinM ?? "–"}–${quotaLive.zeroTermicoMaxM ?? "–"} m</strong></div>
+        <div><span>${en ? "Max gusts (48h)" : "Raffiche max"}</span><strong>${quotaLive.rafficheMax48Kmh} km/h</strong></div>
+        <div><span>${en ? "Snow (24/48h)" : "Neve 24/48h"}</span><strong>${quotaLive.neve24hCm} / ${quotaLive.neve48hCm} cm</strong></div>
+      </div>
+      <table class="quota-tab">
+        <thead><tr><th>${en ? "Time" : "Ora"}</th><th>0°C</th><th>${en ? "Wind/Gusts" : "Vento/Raff."}</th><th>${en ? "Snow" : "Neve"}</th></tr></thead>
+        <tbody>${righe}</tbody>
+      </table>
+      <div class="aria-fonte">Open-Meteo Forecast · 2.130 m</div>
+    `;
+  }
+
   function disegnaAria() {
     const box = document.getElementById("aria-details");
     const testa = document.getElementById("aria-summary");
@@ -1461,7 +1653,7 @@ async function avvia() {
 
   async function caricaDatiLive() {
     const uPiana = `https://api.open-meteo.com/v1/forecast?latitude=${RIFERIMENTO_METEO.lat}&longitude=${RIFERIMENTO_METEO.lon}&elevation=${RIFERIMENTO_METEO.quotaM}&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m,snow_depth&daily=sunrise,sunset&timezone=Europe%2FRome&forecast_days=1`;
-    const uQuota = `https://api.open-meteo.com/v1/forecast?latitude=${CAMPO_IMPERATORE.lat}&longitude=${CAMPO_IMPERATORE.lon}&elevation=${CAMPO_IMPERATORE.quotaM}&current=temperature_2m,wind_speed_10m,snow_depth&timezone=Europe%2FRome&forecast_days=1`;
+    const uQuota = `https://api.open-meteo.com/v1/forecast?latitude=${CAMPO_IMPERATORE.lat}&longitude=${CAMPO_IMPERATORE.lon}&elevation=${CAMPO_IMPERATORE.quotaM}&current=temperature_2m,wind_speed_10m,snow_depth&hourly=freezing_level_height,wind_speed_10m,wind_gusts_10m,wind_direction_10m,snowfall&timezone=Europe%2FRome&forecast_days=2`;
     const uVetta = `https://api.open-meteo.com/v1/forecast?latitude=${CORNO_GRANDE.lat}&longitude=${CORNO_GRANDE.lon}&elevation=${CORNO_GRANDE.quotaM}&current=temperature_2m,wind_speed_10m,snow_depth&timezone=Europe%2FRome&forecast_days=1`;
     const uAria = urlAria(RIFERIMENTO_METEO.lat, RIFERIMENTO_METEO.lon);
 
@@ -1474,9 +1666,12 @@ async function avvia() {
     if (WORKER_API) {
       jobs.push(fetch(WORKER_API + "/api/neve").then((r) => r.ok ? r.json() : null).catch(() => null));
       jobs.push(fetch(WORKER_API + "/api/impianti").then((r) => r.ok ? r.json() : null).catch(() => null));
+      jobs.push(fetch(WORKER_API + "/api/valanghe").then((r) => r.ok ? r.json() : null).catch(() => null));
     }
 
-    const [piana, quota, vetta, aria, satNeve, imp] = await Promise.all(jobs);
+    const [piana, quota, vetta, aria, satNeve, imp, valanghe] = await Promise.all(jobs);
+    if (quota?.hourly) quotaLive = riepilogoQuota(quota.hourly);
+    if (valanghe && typeof valanghe.disponibile === "boolean") valangheLive = valanghe;
     if (piana?.daily?.sunrise?.[0] && piana?.daily?.sunset?.[0]) {
       soleLive = { alba: piana.daily.sunrise[0], tramonto: piana.daily.sunset[0] };
       aggiornaLuceEOrario();
@@ -1601,6 +1796,7 @@ async function avvia() {
   apriDaDeepLink();
   aggiornaLuceEOrario();
   setInterval(aggiornaLuceEOrario, 1000);
+  disegnaValanghe();
   caricaDatiLive();
   setInterval(caricaDatiLive, 15 * 60 * 1000);
 }
