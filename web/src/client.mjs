@@ -1695,6 +1695,8 @@ async function avvia() {
     aggiornaBoxImpianti();
     aggiornaTestoMeteo();
     disegnaAria();
+    disegnaValanghe();
+    disegnaQuota();
     if (selezionato) apriScheda(selezionato, false);
   }
 
