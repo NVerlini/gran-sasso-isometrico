@@ -96,6 +96,13 @@
           </div>
         </div>
 
+        <details id="quota-details" class="meteo-sez quota-live" hidden>
+          <summary id="quota-summary" class="aria-testa"></summary>
+          <div id="quota-corpo" class="quota-corpo"></div>
+        </details>
+
+        <div id="valanghe-box" class="meteo-sez valanghe-box"></div>
+
         <details id="aria-details" class="meteo-sez aria-live" hidden>
           <summary id="aria-summary" class="aria-testa"></summary>
           <div id="aria-corpo" class="aria-corpo"></div>
@@ -123,7 +130,7 @@
           </div>
         </details>
 
-        <p class="meteo-fonte">Open-Meteo · CAMS · ERA5 · NOAA IMS · Centro Turistico Gran Sasso · Europe/Rome</p>
+        <p class="meteo-fonte">Open-Meteo · CAMS · ERA5 · Meteomont Carabinieri · NOAA IMS · Centro Turistico Gran Sasso · Europe/Rome</p>
       </div>
     </aside>
 
@@ -195,6 +202,24 @@
               <li data-i18n="accessoParcheggi"><strong>A Campo Imperatore:</strong> l'Albergo di Campo Imperatore, l'Osservatorio Astronomico, il Giardino Botanico Alpino e le partenze dei sentieri verso il Corno Grande.</li>
             </ul>
           </div>
+          <div class="info-box">
+            <h3 data-i18n="busTitolo">Autobus e trasporto pubblico</h3>
+            <ul class="info-lista">
+              <li data-i18n="busAma"><strong>AMA L'Aquila — Linea M6 / M6F:</strong> collegamento tra L'Aquila (Terminalbus «Lorenzo Natali») e Base Funivia Fonte Cerreto via Paganica, Camarda, Assergi e INFN.</li>
+              <li data-i18n="busTua"><strong>TUA Abruzzo:</strong> collegamenti regionali da Roma e dall'Abruzzo fino a L'Aquila (Terminalbus Collemaggio), in coincidenza con la linea AMA M6.</li>
+            </ul>
+            <p class="bus-sub" data-i18n="busFermateTitolo">Fermate mappate su OpenStreetMap:</p>
+            <div class="bus-fermate">
+              <button type="button" class="bus-stop-btn" id="btn-fermata-funivia" data-i18n="busFermataFunivia">Funivia Fonte Cerreto (1.125 m)</button>
+              <span class="bus-stop-tag">Assergi CASE</span>
+              <span class="bus-stop-tag">INFN</span>
+              <span class="bus-stop-tag">Assergi Convento</span>
+            </div>
+            <div class="meteo-link-riga" style="margin-top:8px">
+              <a href="https://www.ama.laquila.it/linee-e-orari/elenco-linee-ama/" target="_blank" rel="noopener noreferrer" data-i18n="busLinkAma">Linee e orari AMA L'Aquila ↗</a>
+              <a href="https://www.tuabruzzo.it/linee-extraurbane-e-suburbane/14.html" target="_blank" rel="noopener noreferrer" data-i18n="busLinkTua">Linee regionali TUA Abruzzo ↗</a>
+            </div>
+          </div>
           <div class="info-box info-sicurezza">
             <h3 data-i18n="sicurezzaTitolo">Sicurezza in montagna</h3>
             <ul class="info-lista">
@@ -239,6 +264,7 @@
       <img id="scheda-logo" class="scheda-logo" alt="" hidden>
       <p id="scheda-desc" class="scheda-desc"></p>
       <div id="scheda-link" class="scheda-link" hidden></div>
+      <div id="scheda-profilo" class="scheda-profilo" hidden></div>
       <div id="scheda-timbro" class="scheda-timbro" hidden>
         <div id="scheda-timbro-icona" class="timbro-icona"></div>
         <div class="timbro-testi">
