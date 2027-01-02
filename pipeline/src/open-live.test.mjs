@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { faseLunare, valutaCieloNotturno } from "../../web/src/luna.mjs";
@@ -53,4 +54,16 @@ test("preparaAllerteUi, preparaTerremotiUi, preparaIncendiUi e preparaCarburanti
   }, "it");
   assert.equal(carb.disponibile, true);
   assert.match(carb.impianti[0].prezziTxt, /1,889 €/);
+});
+
+test("Fix iPhone (GS): #meteo sopra #controlli, pillola 0°C nowrap e Snow -- cm in EN", () => {
+  const css = readFileSync(new URL("../../web/public/stile.css", import.meta.url), "utf8");
+  const zMeteo = Number(css.match(/#meteo\s*\{[^}]*z-index:\s*(\d+)/)?.[1]);
+  const zCtrl = Number(css.match(/#controlli\s*\{[^}]*z-index:\s*(\d+)/)?.[1]);
+  assert.ok(zMeteo > zCtrl, `zMeteo (${zMeteo}) deve superare zCtrl (${zCtrl})`);
+  assert.match(css, /#meteo \.aria-pill\s*\{[^}]*white-space:\s*nowrap/);
+  const client = readFileSync(new URL("../../web/src/client.mjs", import.meta.url), "utf8");
+  assert.match(client, /else\s*\{\s*document\.getElementById\("meteo-neve"\)\.textContent\s*=\s*`\$\{t\.neve\} -- cm`/);
+  assert.match(client, /WORKER_API \+ "\/api\/meteo"/);
+  assert.match(client, /WORKER_API \+ "\/api\/aria"/);
 });

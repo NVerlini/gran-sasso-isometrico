@@ -1,3 +1,4 @@
+import { resetCacheMeteo, rispostaMeteo, rispostaAria, TTL_METEO_MS } from "../src/meteo.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { creaServer } from "../src/index.mjs";
@@ -143,4 +144,60 @@ test("GET /api/carburanti estrae i distributori MIMIT con prezzi self", async ()
   assert.equal(j.impianti[0].gasolio.prezzo, 1.799);
   assert.equal(j.impianti[0].distanzaKm, 2.5);
   resetCacheCarburanti();
+});
+
+test("GET /api/meteo e /api/aria rispondono 200, usano cache 10 min e servono stale su 429", async () => {
+  resetCacheMeteo();
+  let calls = 0;
+  const fakePiana = { current: { temperature_2m: -1.5, weather_code: 3, wind_speed_10m: 18, wind_gusts_10m: 32, snow_depth: 0.25, cloud_cover: 80 }, daily: { sunrise: ["2027-01-02T07:34"], sunset: ["2027-01-02T16:47"] } };
+  const fakeQuota = { current: { temperature_2m: -4.2, wind_speed_10m: 26, snow_depth: 0.4 }, hourly: { time: ["2027-01-02T12:00"], freezing_level_height: [1650], wind_speed_10m: [25], wind_gusts_10m: [42], wind_direction_10m: [230], snowfall: [0.5] } };
+  const fakeAria = { current: { european_aqi: 18, pm2_5: 4.2, pm10: 7.8, uv_index: 1.4 }, daily: { uv_index_max: [2.2] } };
+  const h = creaServer({
+    fetchFn: async (u) => {
+      calls++;
+      if (String(u).includes("air-quality")) return new Response(JSON.stringify(fakeAria), { status: 200 });
+      if (String(u).includes("freezing_level_height")) return new Response(JSON.stringify(fakeQuota), { status: 200 });
+      return new Response(JSON.stringify(fakePiana), { status: 200 });
+    },
+  });
+
+  const r1 = await h(new Request("https://example.test/api/meteo"));
+  assert.equal(r1.status, 200);
+  assert.equal(r1.headers.get("x-cache"), "miss");
+  assert.match(r1.headers.get("cache-control") || "", /max-age=300/);
+  const j1 = await r1.json();
+  assert.equal(j1.piana.current.temperature_2m, -1.5);
+  assert.equal(j1.quota.current.temperature_2m, -4.2);
+
+  const callsAfterFirst = calls;
+  const r2 = await h(new Request("https://example.test/api/meteo"));
+  assert.equal(r2.status, 200);
+  assert.equal(r2.headers.get("x-cache"), "hit");
+  assert.equal(calls, callsAfterFirst);
+
+  const rAria = await h(new Request("https://example.test/api/aria"));
+  assert.equal(rAria.status, 200);
+  assert.equal((await rAria.json()).current.european_aqi, 18);
+
+  // Scaduta la cache (11 min), se Open-Meteo risponde 429 serve il dato stale con HTTP 200
+  const baseNow = Date.now();
+  resetCacheMeteo();
+  const rFresh = await rispostaMeteo({
+    fetchFn: async (u) => new Response(JSON.stringify(String(u).includes("freezing_level_height") ? fakeQuota : fakePiana), { status: 200 }),
+    now: () => baseNow,
+  });
+  assert.equal(rFresh.status, 200);
+  const rStale = await rispostaMeteo({
+    fetchFn: async () => new Response("Too Many Requests", { status: 429 }),
+    now: () => baseNow + TTL_METEO_MS + 60_000,
+  });
+  assert.equal(rStale.status, 200);
+  assert.equal(rStale.headers.get("x-cache"), "stale");
+  assert.equal((await rStale.json()).piana.current.temperature_2m, -1.5);
+
+  // Senza cache e upstream 429 -> 502
+  resetCacheMeteo();
+  const r502 = await rispostaAria({ fetchFn: async () => new Response("429", { status: 429 }) });
+  assert.equal(r502.status, 502);
+  resetCacheMeteo();
 });

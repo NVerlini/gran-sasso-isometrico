@@ -318,8 +318,12 @@ button {
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
   right: max(12px, env(safe-area-inset-right));
-  z-index: 30;
+  z-index: 32;
   max-width: calc(100vw - 24px);
+}
+#meteo:has(#meteo-dettagli:not([hidden])),
+#meteo.aperto {
+  z-index: 33;
 }
 
 #meteo-toggle {
@@ -401,7 +405,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  z-index: 30;
+  z-index: 28;
 }
 
 .btn-mappa {
@@ -1280,6 +1284,8 @@ textarea,
   font-size: 11px;
   font-weight: 600;
   margin-left: auto;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 #meteo .aria-punto {
   width: 7px;

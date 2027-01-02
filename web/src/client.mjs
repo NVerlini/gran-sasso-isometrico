@@ -1285,6 +1285,7 @@ async function avvia() {
   function applicaLingua() {
     const t = TESTI[lingua];
     document.documentElement.lang = lingua;
+    document.getElementById("meteo")?.setAttribute("aria-label", lingua === "en" ? "Weather, lifts and light on Gran Sasso" : "Meteo, impianti e luce sul Gran Sasso");
     document.getElementById("sottotitolo-sito").textContent = t.sottotitolo;
     inputCerca.placeholder = t.cercaPlaceholder;
     document.getElementById("btn-lingua").textContent = lingua === "it" ? "EN" : "IT";
@@ -1498,6 +1499,8 @@ async function avvia() {
         document.getElementById("meteo-quota-vento").textContent = vv ? vt + " · " + vv : vt;
       }
       disegnaAria();
+    } else {
+      document.getElementById("meteo-neve").textContent = `${t.neve} -- cm`;
     }
 
     const satEl = document.getElementById("meteo-neve-sat");
@@ -1757,11 +1760,39 @@ async function avvia() {
     const uVetta = `https://api.open-meteo.com/v1/forecast?latitude=${CORNO_GRANDE.lat}&longitude=${CORNO_GRANDE.lon}&elevation=${CORNO_GRANDE.quotaM}&current=temperature_2m,wind_speed_10m,snow_depth&timezone=Europe%2FRome&forecast_days=1`;
     const uAria = urlAria(RIFERIMENTO_METEO.lat, RIFERIMENTO_METEO.lon);
 
+    const caricaMeteoConFallback = async () => {
+      if (WORKER_API) {
+        try {
+          const r = await fetch(WORKER_API + "/api/meteo");
+          if (r.ok) {
+            const j = await r.json();
+            if (j?.piana?.current) return { piana: j.piana, quota: j.quota || null, vetta: j.vetta || null };
+          }
+        } catch {}
+      }
+      const [p, q, v] = await Promise.all([
+        fetch(uPiana).then((r) => r.ok ? r.json() : null).catch(() => null),
+        fetch(uQuota).then((r) => r.ok ? r.json() : null).catch(() => null),
+        fetch(uVetta).then((r) => r.ok ? r.json() : null).catch(() => null),
+      ]);
+      return { piana: p, quota: q, vetta: v };
+    };
+    const caricaAriaConFallback = async () => {
+      if (WORKER_API) {
+        try {
+          const r = await fetch(WORKER_API + "/api/aria");
+          if (r.ok) {
+            const j = await r.json();
+            if (j?.current) return j;
+          }
+        } catch {}
+      }
+      return fetch(uAria).then((r) => r.ok ? r.json() : null).catch(() => null);
+    };
+
     const jobs = [
-      fetch(uPiana).then((r) => r.ok ? r.json() : null).catch(() => null),
-      fetch(uQuota).then((r) => r.ok ? r.json() : null).catch(() => null),
-      fetch(uVetta).then((r) => r.ok ? r.json() : null).catch(() => null),
-      fetch(uAria).then((r) => r.ok ? r.json() : null).catch(() => null),
+      caricaMeteoConFallback(),
+      caricaAriaConFallback(),
     ];
     if (WORKER_API) {
       jobs.push(fetch(WORKER_API + "/api/neve").then((r) => r.ok ? r.json() : null).catch(() => null));
@@ -1773,7 +1804,10 @@ async function avvia() {
       jobs.push(fetch(WORKER_API + "/api/carburanti").then((r) => r.ok ? r.json() : null).catch(() => null));
     }
 
-    const [piana, quota, vetta, aria, satNeve, imp, valanghe, allerte, terremoti, incendi, carburanti] = await Promise.all(jobs);
+    const [meteoRes, aria, satNeve, imp, valanghe, allerte, terremoti, incendi, carburanti] = await Promise.all(jobs);
+    const piana = meteoRes?.piana || null;
+    const quota = meteoRes?.quota || null;
+    const vetta = meteoRes?.vetta || null;
     if (quota?.hourly) quotaLive = riepilogoQuota(quota.hourly);
     if (valanghe && typeof valanghe.disponibile === "boolean") valangheLive = valanghe;
     if (allerte && typeof allerte.disponibile === "boolean") allerteLive = allerte;

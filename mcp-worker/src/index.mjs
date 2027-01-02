@@ -14,6 +14,7 @@ import { rispostaValanghe } from "./valanghe.mjs";
 import { rispostaAllerte } from "./allerte.mjs";
 import { rispostaTerremoti } from "./terremoti.mjs";
 import { rispostaIncendi } from "./incendi.mjs";
+import { rispostaMeteo, rispostaAria } from "./meteo.mjs";
 import { rispostaCarburanti } from "./carburanti.mjs";
 
 const CORS = {
@@ -84,6 +85,8 @@ export function metadati() {
       allerte: "/api/allerte",
       terremoti: "/api/terremoti",
       incendi: "/api/incendi",
+      meteo: "/api/meteo",
+      aria: "/api/aria",
       carburanti: "/api/carburanti",
     },
   };
@@ -171,6 +174,12 @@ export function creaServer({ fetchFn = (...a) => fetch(...a), base = SITO, cache
     }
     if (url.pathname === "/api/incendi" || url.pathname === "/api/incendi/") {
       return gestisciGetApi(request, () => rispostaIncendi({ fetchFn }, CORS));
+    }
+    if (url.pathname === "/api/meteo" || url.pathname === "/api/meteo/") {
+      return gestisciGetApi(request, () => rispostaMeteo({ fetchFn }, CORS));
+    }
+    if (url.pathname === "/api/aria" || url.pathname === "/api/aria/") {
+      return gestisciGetApi(request, () => rispostaAria({ fetchFn }, CORS));
     }
     if (url.pathname === "/api/carburanti" || url.pathname === "/api/carburanti/") {
       return gestisciGetApi(request, () => rispostaCarburanti({ fetchFn }, CORS));
