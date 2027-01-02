@@ -1,0 +1,50 @@
+# Workflow pronto per l'aggiornamento periodico delle 5 webcam ufficiali del Gran Sasso.
+# Necessario perché le immagini CTGS sono servite su un indirizzo IP diretto HTTP,
+# bloccato dal proxy Cloudflare Workers sul piano gratuito.
+#
+# COME ATTIVARLO SU GITHUB IN 1 CLICK:
+# 1. Apri il repository NVerlini/gran-sasso-isometrico su GitHub.
+# 2. Crea un nuovo file in ".github/workflows/aggiorna-webcam.yml"
+#    (Add file -> Create new file) e incolla questo contenuto.
+# 3. Salva su "main": il workflow scaricherà le 5 webcam ogni 30 minuti nelle ore di luce
+#    (06:00–17:30 UTC) ed è avviabile anche manualmente da Actions -> Run workflow.
+#
+# Nota: questo file è tenuto in docs/workflows/ così i push con token senza permesso "workflow"
+# non vengono bloccati.
+
+name: Aggiorna webcam Gran Sasso
+
+on:
+  schedule:
+    - cron: "*/30 6-17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  aggiorna-webcam:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Scarica i fotogrammi ufficiali delle 5 webcam
+        run: node scripts/aggiorna-webcam.mjs
+
+      - name: Pubblica se almeno una webcam è stata aggiornata
+        run: |
+          if git status --porcelain web/public/webcam-cache | grep -q .; then
+            git config user.name "Nicola Verlini"
+            git config user.email "nicolaverlini@yahoo.it"
+            git add web/public/webcam-cache
+            git commit -m "Aggiorna cache webcam"
+            git push
+          else
+            echo "Nessun nuovo fotogramma webcam disponibile."
+          fi
